@@ -1,0 +1,2523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CST308 — Comprehensive Course Work | PYQ Study Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #1a1a26;
+    --border: #2a2a3a;
+    --accent: #6c63ff;
+    --accent2: #ff6b9d;
+    --accent3: #00d4aa;
+    --accent4: #ffb347;
+    --accent5: #74b9ff;
+    --text: #e8e8f0;
+    --muted: #888899;
+    --ds: #6c63ff;
+    --os: #ff6b9d;
+    --coa: #ffb347;
+    --dbms: #00d4aa;
+    --toc: #74b9ff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+  /* HEADER */
+  header {
+    position: relative;
+    z-index: 10;
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(108,99,255,0.08) 0%, transparent 100%);
+  }
+
+  .header-badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 0.3rem 0.8rem;
+    border-radius: 2px;
+    margin-bottom: 1.2rem;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.8rem;
+  }
+
+  .header-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    margin-bottom: 2rem;
+  }
+
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,15,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 1rem;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  nav::-webkit-scrollbar { height: 2px; }
+
+  .nav-btn {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 1rem 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    letter-spacing: 0.03em;
+  }
+
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active { color: white; border-bottom-color: var(--accent); }
+  .nav-btn[data-subject="overview"].active { border-bottom-color: var(--accent); }
+  .nav-btn[data-subject="ds"].active { color: var(--ds); border-bottom-color: var(--ds); }
+  .nav-btn[data-subject="os"].active { color: var(--os); border-bottom-color: var(--os); }
+  .nav-btn[data-subject="coa"].active { color: var(--coa); border-bottom-color: var(--coa); }
+  .nav-btn[data-subject="dbms"].active { color: var(--dbms); border-bottom-color: var(--dbms); }
+  .nav-btn[data-subject="toc"].active { color: var(--toc); border-bottom-color: var(--toc); }
+
+  /* MAIN */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* SECTIONS */
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.3s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION HEADER */
+  .section-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    line-height: 1.6;
+  }
+
+  /* OVERVIEW GRID */
+  .subject-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .subject-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .subject-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .subject-card.ds::before { background: var(--ds); }
+  .subject-card.os::before { background: var(--os); }
+  .subject-card.coa::before { background: var(--coa); }
+  .subject-card.dbms::before { background: var(--dbms); }
+  .subject-card.toc::before { background: var(--toc); }
+
+  .subject-card:hover {
+    transform: translateY(-3px);
+    border-color: #3a3a4a;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+  }
+
+  .card-icon {
+    font-size: 1.8rem;
+  }
+
+  .card-count {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    background: var(--surface2);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+  }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .card-subtitle {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+
+  .card-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .chip {
+    font-size: 0.68rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 20px;
+    font-weight: 500;
+    border: 1px solid;
+  }
+
+  .chip.ds { color: var(--ds); border-color: rgba(108,99,255,0.3); background: rgba(108,99,255,0.08); }
+  .chip.os { color: var(--os); border-color: rgba(255,107,157,0.3); background: rgba(255,107,157,0.08); }
+  .chip.coa { color: var(--coa); border-color: rgba(255,179,71,0.3); background: rgba(255,179,71,0.08); }
+  .chip.dbms { color: var(--dbms); border-color: rgba(0,212,170,0.3); background: rgba(0,212,170,0.08); }
+  .chip.toc { color: var(--toc); border-color: rgba(116,185,255,0.3); background: rgba(116,185,255,0.08); }
+
+  /* TOPIC ANALYSIS TABLE */
+  .topic-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2rem;
+    font-size: 0.88rem;
+  }
+
+  .topic-table th {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0.7rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topic-table td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid rgba(42,42,58,0.5);
+    vertical-align: middle;
+  }
+
+  .topic-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .stars {
+    display: flex;
+    gap: 2px;
+  }
+
+  .star {
+    width: 8px; height: 8px;
+    border-radius: 1px;
+    background: var(--border);
+    transition: background 0.2s;
+  }
+
+  .star.filled.ds { background: var(--ds); }
+  .star.filled.os { background: var(--os); }
+  .star.filled.coa { background: var(--coa); }
+  .star.filled.dbms { background: var(--dbms); }
+  .star.filled.toc { background: var(--toc); }
+
+  .freq-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.15rem 0.4rem;
+    border-radius: 3px;
+    font-weight: 700;
+  }
+
+  .freq-high { background: rgba(108,99,255,0.2); color: var(--ds); }
+  .freq-med { background: rgba(255,179,71,0.2); color: var(--coa); }
+  .freq-low { background: rgba(136,136,153,0.2); color: var(--muted); }
+
+  /* QUESTIONS */
+  .questions-list { display: flex; flex-direction: column; gap: 1rem; }
+
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .q-card:hover { border-color: #3a3a4a; }
+
+  .q-header {
+    padding: 1rem 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .q-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    background: var(--surface2);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .q-text {
+    flex: 1;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    font-weight: 500;
+  }
+
+  .q-toggle {
+    color: var(--muted);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    transition: transform 0.3s;
+    margin-top: 2px;
+  }
+
+  .q-card.open .q-toggle { transform: rotate(180deg); }
+
+  .q-body {
+    display: none;
+    padding: 0 1.2rem 1.2rem 1.2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .q-card.open .q-body { display: block; animation: fadeIn 0.2s ease; }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 1rem 0;
+  }
+
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.6rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    background: var(--surface2);
+    border: 1px solid transparent;
+    line-height: 1.5;
+  }
+
+  .option.correct {
+    border-color: rgba(0,212,170,0.4);
+    background: rgba(0,212,170,0.07);
+    color: #00d4aa;
+  }
+
+  .opt-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    opacity: 0.7;
+    margin-top: 1px;
+  }
+
+  .answer-box {
+    background: rgba(0,212,170,0.06);
+    border: 1px solid rgba(0,212,170,0.2);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .answer-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent3);
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+  }
+
+  .answer-text {
+    font-size: 0.86rem;
+    color: #ccc;
+    line-height: 1.6;
+  }
+
+  .q-meta {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 0.8rem;
+  }
+
+  .meta-tag {
+    font-size: 0.65rem;
+    font-family: 'Space Mono', monospace;
+    padding: 0.15rem 0.4rem;
+    border-radius: 3px;
+    background: var(--surface2);
+    color: var(--muted);
+  }
+
+  /* FILTER BAR */
+  .filter-bar {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .filter-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    flex-shrink: 0;
+  }
+
+  .filter-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.75rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .filter-btn:hover { color: var(--text); border-color: #3a3a4a; }
+  .filter-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+  /* SEARCH */
+  .search-box {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.7rem 1rem;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    margin-bottom: 1.2rem;
+    transition: border-color 0.2s;
+  }
+
+  .search-box:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .search-box::placeholder { color: var(--muted); }
+
+  /* PAPER ANALYSIS */
+  .paper-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .paper-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .paper-date {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .paper-qs {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .paper-qs-label {
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    background: var(--surface2);
+    border-radius: 4px;
+    height: 6px;
+    margin-top: 0.5rem;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1s ease;
+  }
+
+  .progress-fill.ds { background: var(--ds); }
+  .progress-fill.os { background: var(--os); }
+  .progress-fill.coa { background: var(--coa); }
+  .progress-fill.dbms { background: var(--dbms); }
+  .progress-fill.toc { background: var(--toc); }
+
+  /* TOPIC IMPORTANCE */
+  .topic-importance {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .importance-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+  }
+
+  .topic-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .topic-name {
+    flex: 1;
+    font-size: 0.85rem;
+  }
+
+  .topic-bar-wrap {
+    width: 120px;
+    background: var(--surface2);
+    height: 6px;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .topic-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+  }
+
+  .topic-freq {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    width: 30px;
+    text-align: right;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-family: 'Space Mono', monospace;
+    border-top: 1px solid var(--border);
+    position: relative;
+    z-index: 1;
+  }
+
+  .no-results {
+    text-align: center;
+    padding: 3rem;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .stats-bar { gap: 1rem; }
+    .stat-num { font-size: 1.4rem; }
+    main { padding: 1.5rem 1rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">APJ Abdul Kalam Technological University</div>
+  <h1>CST308 Study Portal</h1>
+  <p class="header-sub">Comprehensive Course Work · PYQ Analysis · 2019 Scheme · S6 B.Tech CSE</p>
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-num">5</div>
+      <div class="stat-label">PYQ Papers</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">250</div>
+      <div class="stat-label">Questions</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Subjects</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">50</div>
+      <div class="stat-label">Marks</div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <button class="nav-btn active" data-subject="overview" onclick="switchTab('overview', this)">📊 Overview</button>
+  <button class="nav-btn" data-subject="ds" onclick="switchTab('ds', this)">🌳 Data Structures</button>
+  <button class="nav-btn" data-subject="os" onclick="switchTab('os', this)">⚙️ Operating Systems</button>
+  <button class="nav-btn" data-subject="coa" onclick="switchTab('coa', this)">🖥️ Computer Architecture</button>
+  <button class="nav-btn" data-subject="dbms" onclick="switchTab('dbms', this)">🗄️ DBMS</button>
+  <button class="nav-btn" data-subject="toc" onclick="switchTab('toc', this)">🤖 Theory of Computation</button>
+</nav>
+
+<main>
+
+<!-- ============ OVERVIEW ============ -->
+<section class="section active" id="section-overview">
+  <div class="section-header">
+    <div class="section-tag" style="color:var(--accent)">PYQ Analysis</div>
+    <div class="section-title">Complete Subject Overview</div>
+    <div class="section-desc">Based on 5 papers: June 2022, Jan 2024, May 2024, Dec 2024, April 2025. Each paper has 50 MCQs, 1 mark each, 1 hour duration.</div>
+  </div>
+
+  <div class="paper-grid">
+    <div class="paper-card">
+      <div class="paper-date">June 2022</div>
+      <div class="paper-qs">50</div>
+      <div class="paper-qs-label">questions</div>
+    </div>
+    <div class="paper-card">
+      <div class="paper-date">Jan 2024</div>
+      <div class="paper-qs">50</div>
+      <div class="paper-qs-label">questions</div>
+    </div>
+    <div class="paper-card">
+      <div class="paper-date">May 2024</div>
+      <div class="paper-qs">50</div>
+      <div class="paper-qs-label">questions</div>
+    </div>
+    <div class="paper-card">
+      <div class="paper-date">Dec 2024</div>
+      <div class="paper-qs">50</div>
+      <div class="paper-qs-label">questions</div>
+    </div>
+    <div class="paper-card">
+      <div class="paper-date">April 2025</div>
+      <div class="paper-qs">50</div>
+      <div class="paper-qs-label">questions</div>
+    </div>
+  </div>
+
+  <div class="subject-cards">
+    <div class="subject-card ds" onclick="switchTab('ds', document.querySelector('[data-subject=ds]'))">
+      <div class="card-top">
+        <div class="card-icon">🌳</div>
+        <div class="card-count">~10 Qs/paper</div>
+      </div>
+      <div class="card-title">Data Structures & Algorithms</div>
+      <div class="card-subtitle">BST, Stack, Queue, Sorting, Hashing, Heaps, Graph traversal, Expression evaluation</div>
+      <div class="topic-importance">
+        <div class="topic-row">
+          <span class="topic-name">BST & Tree Traversal</span>
+          <div class="topic-bar-wrap"><div class="topic-bar-fill ds" style="width:100%; background:var(--ds)"></div></div>
+          <span class="topic-freq">5/5</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">Stack & Queue Ops</span>
+          <div class="topic-bar-wrap"><div class="topic-bar-fill ds" style="width:100%; background:var(--ds)"></div></div>
+          <span class="topic-freq">5/5</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">Expression Eval</span>
+          <div class="topic-bar-wrap"><div class="topic-bar-fill ds" style="width:100%; background:var(--ds)"></div></div>
+          <span class="topic-freq">5/5</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">Sorting Algorithms</span>
+          <div class="topic-bar-wrap"><div class="topic-bar-fill ds" style="width:80%; background:var(--ds)"></div></div>
+          <span class="topic-freq">4/5</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">Hashing</span>
+          <div class="topic-bar-wrap"><div class="topic-bar-fill ds" style="width:80%; background:var(--ds)"></div></div>
+          <span class="topic-freq">4/5</span>
+        </div>
+      </div>
+      <div class="card-topics">
+        <span class="chip ds">BST</span><span class="chip ds">Stack</span><span class="chip ds">Queue</span>
+        <span class="chip ds">Heap</span><span class="chip ds">Hashing</span><span class="chip ds">Sorting</span>
+        <span class="chip ds">Postfix</span><span class="chip ds">Graph</span>
+      </div>
+    </div>
+
+    <div class="subject-card os" onclick="switchTab('os', document.querySelector('[data-subject=os]'))">
+      <div class="card-top">
+        <div class="card-icon">⚙️</div>
+        <div class="card-count">~13 Qs/paper</div>
+      </div>
+      <div class="card-title">Operating Systems</div>
+      <div class="card-subtitle">CPU scheduling, page replacement, deadlock, semaphores, processes & threads</div>
+      <div class="topic-importance">
+        <div class="topic-row">
+          <span class="topic-name">Page Replacement</span>
+          <div class="topic-bar-wrap"><div class="topic-bar-fill os" style="width:100%; background:var(--os)"></div></div>
+          <span class="topic-freq">5/5</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">Deadlock & Banker's</span>
+          <div class="topic-bar-wrap"><div class="topic-bar-fill os" style="width:100%; background:var(--os)"></div></div>
+          <span class="topic-freq">5/5</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">CPU Scheduling</span>
+          <div class="topic-bar-wrap"><div class="topic-bar-fill os" style="width:100%; background:var(--os)"></div></div>
+          <span class="topic-freq">5/5</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">Semaphores & Mutex</span>
+          <div class="topic-bar-wrap"><div class="topic-bar-fill os" style="width:80%; background:var(--os)"></div></div>
+          <span class="topic-freq">4/5</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">Paging & TLB</span>
+          <div class="topic-bar-wrap"><div class="topic-bar-fill os" style="width:80%; background:var(--os)"></div></div>
+          <span class="topic-freq">4/5</span>
+        </div>
+      </div>
+      <div class="card-topics">
+        <span class="chip os">FCFS</span><span class="chip os">LRU/FIFO</span><span class="chip os">Deadlock</span>
+        <span class="chip os">Semaphore</span><span class="chip os">Paging</span><span class="chip os">Threads</span>
+      </div>
+    </div>
+
+    <div class="subject-card coa" onclick="switchTab('coa', document.querySelector('[data-subject=coa]'))">
+      <div class="card-top">
+        <div class="card-icon">🖥️</div>
+        <div class="card-count">~9 Qs/paper</div>
+      </div>
+      <div class="card-title">Computer Architecture</div>
+      <div class="card-subtitle">Pipelining hazards, cache memory, addressing modes, DMA, instruction cycle</div>
+      <div class="topic-importance">
+        <div class="topic-row">
+          <span class="topic-name">Pipelining & Hazards</span>
+          <div class="topic-bar-wrap"><div class="topic-bar-fill coa" style="width:100%; background:var(--coa)"></div></div>
+          <span class="topic-freq">5/5</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">Cache Memory</span>
+          <div class="topic-bar-wrap"><div class="topic-bar-fill coa" style="width:100%; background:var(--coa)"></div></div>
+          <span class="topic-freq">5/5</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">Addressing Modes</span>
+          <div class="topic-bar-wrap"><div class="topic-bar-fill coa" style="width:80%; background:var(--coa)"></div></div>
+          <span class="topic-freq">4/5</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">DMA & I/O</span>
+          <div class="topic-bar-wrap"><div class="topic-bar-fill coa" style="width:80%; background:var(--coa)"></div></div>
+          <span class="topic-freq">4/5</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">RISC vs CISC</span>
+          <div class="topic-bar-wrap"><div class="topic-bar-fill coa" style="width:60%; background:var(--coa)"></div></div>
+          <span class="topic-freq">3/5</span>
+        </div>
+      </div>
+      <div class="card-topics">
+        <span class="chip coa">Pipeline</span><span class="chip coa">Cache</span><span class="chip coa">DMA</span>
+        <span class="chip coa">RISC/CISC</span><span class="chip coa">Hazards</span><span class="chip coa">RTL</span>
+      </div>
+    </div>
+
+    <div class="subject-card dbms" onclick="switchTab('dbms', document.querySelector('[data-subject=dbms]'))">
+      <div class="card-top">
+        <div class="card-icon">🗄️</div>
+        <div class="card-count">~9 Qs/paper</div>
+      </div>
+      <div class="card-title">Database Management Systems</div>
+      <div class="card-subtitle">Normalization, SQL queries, keys, functional dependencies, transactions</div>
+      <div class="topic-importance">
+        <div class="topic-row">
+          <span class="topic-name">Normalization (NF)</span>
+          <div class="topic-bar-wrap"><div class="topic-bar-fill dbms" style="width:100%; background:var(--dbms)"></div></div>
+          <span class="topic-freq">5/5</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">SQL Queries</span>
+          <div class="topic-bar-wrap"><div class="topic-bar-fill dbms" style="width:100%; background:var(--dbms)"></div></div>
+          <span class="topic-freq">5/5</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">Keys & FDs</span>
+          <div class="topic-bar-wrap"><div class="topic-bar-fill dbms" style="width:80%; background:var(--dbms)"></div></div>
+          <span class="topic-freq">4/5</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">ER Model</span>
+          <div class="topic-bar-wrap"><div class="topic-bar-fill dbms" style="width:60%; background:var(--dbms)"></div></div>
+          <span class="topic-freq">3/5</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">Transactions (ACID)</span>
+          <div class="topic-bar-wrap"><div class="topic-bar-fill dbms" style="width:60%; background:var(--dbms)"></div></div>
+          <span class="topic-freq">3/5</span>
+        </div>
+      </div>
+      <div class="card-topics">
+        <span class="chip dbms">1NF/2NF/3NF</span><span class="chip dbms">BCNF</span><span class="chip dbms">SQL</span>
+        <span class="chip dbms">Primary Key</span><span class="chip dbms">ACID</span><span class="chip dbms">ER Diagram</span>
+      </div>
+    </div>
+
+    <div class="subject-card toc" onclick="switchTab('toc', document.querySelector('[data-subject=toc]'))">
+      <div class="card-top">
+        <div class="card-icon">🤖</div>
+        <div class="card-count">~9 Qs/paper</div>
+      </div>
+      <div class="card-title">Theory of Computation</div>
+      <div class="card-subtitle">DFA/NFA, regular expressions, Chomsky hierarchy, grammars, Turing machines</div>
+      <div class="topic-importance">
+        <div class="topic-row">
+          <span class="topic-name">DFA / NFA</span>
+          <div class="topic-bar-wrap"><div class="topic-bar-fill toc" style="width:100%; background:var(--toc)"></div></div>
+          <span class="topic-freq">5/5</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">Regular Expressions</span>
+          <div class="topic-bar-wrap"><div class="topic-bar-fill toc" style="width:100%; background:var(--toc)"></div></div>
+          <span class="topic-freq">5/5</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">Chomsky Hierarchy</span>
+          <div class="topic-bar-wrap"><div class="topic-bar-fill toc" style="width:80%; background:var(--toc)"></div></div>
+          <span class="topic-freq">4/5</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">CFG & CNF</span>
+          <div class="topic-bar-wrap"><div class="topic-bar-fill toc" style="width:80%; background:var(--toc)"></div></div>
+          <span class="topic-freq">4/5</span>
+        </div>
+        <div class="topic-row">
+          <span class="topic-name">Turing Machine</span>
+          <div class="topic-bar-wrap"><div class="topic-bar-fill toc" style="width:80%; background:var(--toc)"></div></div>
+          <span class="topic-freq">4/5</span>
+        </div>
+      </div>
+      <div class="card-topics">
+        <span class="chip toc">DFA/NFA</span><span class="chip toc">Regex</span><span class="chip toc">CFG</span>
+        <span class="chip toc">PDA</span><span class="chip toc">Turing</span><span class="chip toc">Halting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DS ============ -->
+<section class="section" id="section-ds">
+  <div class="section-header">
+    <div class="section-tag" style="color:var(--ds)">Subject 1 · ~10 Qs per paper</div>
+    <div class="section-title" style="color:var(--ds)">Data Structures & Algorithms</div>
+    <div class="section-desc">All questions from 5 PYQ papers. Click any question to reveal options and answer.</div>
+  </div>
+
+  <div class="filter-bar">
+    <span class="filter-label">Filter:</span>
+    <button class="filter-btn active" onclick="filterQ('ds','all',this)">All</button>
+    <button class="filter-btn" onclick="filterQ('ds','bst',this)">BST & Trees</button>
+    <button class="filter-btn" onclick="filterQ('ds','stack',this)">Stack</button>
+    <button class="filter-btn" onclick="filterQ('ds','queue',this)">Queue</button>
+    <button class="filter-btn" onclick="filterQ('ds','sort',this)">Sorting</button>
+    <button class="filter-btn" onclick="filterQ('ds','hash',this)">Hashing</button>
+    <button class="filter-btn" onclick="filterQ('ds','expr',this)">Expressions</button>
+    <button class="filter-btn" onclick="filterQ('ds','graph',this)">Graph</button>
+  </div>
+
+  <input class="search-box" type="text" placeholder="Search questions..." oninput="searchQ('ds', this.value)">
+
+  <div class="questions-list" id="qlist-ds"></div>
+</section>
+
+<!-- ============ OS ============ -->
+<section class="section" id="section-os">
+  <div class="section-header">
+    <div class="section-tag" style="color:var(--os)">Subject 2 · ~13 Qs per paper</div>
+    <div class="section-title" style="color:var(--os)">Operating Systems</div>
+    <div class="section-desc">All OS questions from 5 PYQ papers with answers and explanations.</div>
+  </div>
+  <div class="filter-bar">
+    <span class="filter-label">Filter:</span>
+    <button class="filter-btn active" onclick="filterQ('os','all',this)">All</button>
+    <button class="filter-btn" onclick="filterQ('os','scheduling',this)">Scheduling</button>
+    <button class="filter-btn" onclick="filterQ('os','memory',this)">Memory</button>
+    <button class="filter-btn" onclick="filterQ('os','deadlock',this)">Deadlock</button>
+    <button class="filter-btn" onclick="filterQ('os','sync',this)">Synchronization</button>
+    <button class="filter-btn" onclick="filterQ('os','process',this)">Process</button>
+  </div>
+  <input class="search-box" type="text" placeholder="Search questions..." oninput="searchQ('os', this.value)">
+  <div class="questions-list" id="qlist-os"></div>
+</section>
+
+<!-- ============ COA ============ -->
+<section class="section" id="section-coa">
+  <div class="section-header">
+    <div class="section-tag" style="color:var(--coa)">Subject 3 · ~9 Qs per paper</div>
+    <div class="section-title" style="color:var(--coa)">Computer Architecture</div>
+    <div class="section-desc">All COA questions from 5 PYQ papers with answers.</div>
+  </div>
+  <div class="filter-bar">
+    <span class="filter-label">Filter:</span>
+    <button class="filter-btn active" onclick="filterQ('coa','all',this)">All</button>
+    <button class="filter-btn" onclick="filterQ('coa','pipeline',this)">Pipelining</button>
+    <button class="filter-btn" onclick="filterQ('coa','cache',this)">Cache</button>
+    <button class="filter-btn" onclick="filterQ('coa','addressing',this)">Addressing</button>
+    <button class="filter-btn" onclick="filterQ('coa','dma',this)">DMA & I/O</button>
+  </div>
+  <input class="search-box" type="text" placeholder="Search questions..." oninput="searchQ('coa', this.value)">
+  <div class="questions-list" id="qlist-coa"></div>
+</section>
+
+<!-- ============ DBMS ============ -->
+<section class="section" id="section-dbms">
+  <div class="section-header">
+    <div class="section-tag" style="color:var(--dbms)">Subject 4 · ~9 Qs per paper</div>
+    <div class="section-title" style="color:var(--dbms)">Database Management Systems</div>
+    <div class="section-desc">All DBMS questions from 5 PYQ papers with answers.</div>
+  </div>
+  <div class="filter-bar">
+    <span class="filter-label">Filter:</span>
+    <button class="filter-btn active" onclick="filterQ('dbms','all',this)">All</button>
+    <button class="filter-btn" onclick="filterQ('dbms','normalization',this)">Normalization</button>
+    <button class="filter-btn" onclick="filterQ('dbms','sql',this)">SQL</button>
+    <button class="filter-btn" onclick="filterQ('dbms','keys',this)">Keys & FDs</button>
+    <button class="filter-btn" onclick="filterQ('dbms','transaction',this)">Transactions</button>
+    <button class="filter-btn" onclick="filterQ('dbms','er',this)">ER Model</button>
+  </div>
+  <input class="search-box" type="text" placeholder="Search questions..." oninput="searchQ('dbms', this.value)">
+  <div class="questions-list" id="qlist-dbms"></div>
+</section>
+
+<!-- ============ TOC ============ -->
+<section class="section" id="section-toc">
+  <div class="section-header">
+    <div class="section-tag" style="color:var(--toc)">Subject 5 · ~9 Qs per paper</div>
+    <div class="section-title" style="color:var(--toc)">Theory of Computation</div>
+    <div class="section-desc">All TOC questions from 5 PYQ papers with answers.</div>
+  </div>
+  <div class="filter-bar">
+    <span class="filter-label">Filter:</span>
+    <button class="filter-btn active" onclick="filterQ('toc','all',this)">All</button>
+    <button class="filter-btn" onclick="filterQ('toc','dfa',this)">DFA / NFA</button>
+    <button class="filter-btn" onclick="filterQ('toc','regex',this)">Regex</button>
+    <button class="filter-btn" onclick="filterQ('toc','grammar',this)">Grammar</button>
+    <button class="filter-btn" onclick="filterQ('toc','turing',this)">Turing Machine</button>
+    <button class="filter-btn" onclick="filterQ('toc','pda',this)">PDA</button>
+  </div>
+  <input class="search-box" type="text" placeholder="Search questions..." oninput="searchQ('toc', this.value)">
+  <div class="questions-list" id="qlist-toc"></div>
+</section>
+
+</main>
+
+<footer>
+  CST308 · Comprehensive Course Work · APJ Abdul Kalam Technological University · 2019 Scheme<br>
+  Based on PYQ papers: June 2022, Jan 2024, May 2024, Dec 2024, April 2025
+</footer>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const questions = {
+  ds: [
+    {
+      q: "The following numbers are inserted into an empty BST in order: 10, 1, 3, 5, 15, 12, 16. What is the height of the BST?",
+      opts: ["2","3","4","5"],
+      ans: 1,
+      exp: "Build: 10(root)→1(left)→3(right of 1)→5(right of 3)→15(right of 10)→12(left of 15)→16(right of 15). Longest path: 10→1→3→5 = 3 edges = height 3.",
+      tags: ["bst"], papers: ["Apr 2025"]
+    },
+    {
+      q: "The maximum number of binary trees that can be formed with three unlabelled nodes is:",
+      opts: ["1","5","4","3"],
+      ans: 1,
+      exp: "Catalan number C(3) = 5. There are exactly 5 distinct structural shapes for a binary tree with 3 nodes.",
+      tags: ["bst"], papers: ["Apr 2025"]
+    },
+    {
+      q: "What is the maximum number of nodes in a binary tree of height h?",
+      opts: ["2^h − 1","2^(h−1) − 1","2^(h+1) − 1","2^h"],
+      ans: 2,
+      exp: "A full binary tree of height h has levels 0 to h. Total nodes = 1+2+4+...+2^h = 2^(h+1)−1.",
+      tags: ["bst"], papers: ["Dec 2024"]
+    },
+    {
+      q: "Which traversal algorithm ensures elements are visited in sorted order for a BST?",
+      opts: ["Pre-order","Post-order","In-order","Level-order"],
+      ans: 2,
+      exp: "In-order (Left→Root→Right) on a BST always produces elements in ascending sorted order.",
+      tags: ["bst"], papers: ["Dec 2024"]
+    },
+    {
+      q: "The Inorder traversal is 'd b e a f c g' and Preorder is 'a b d e c f g'. What is the Post Order Traversal?",
+      opts: ["debfgca","edbgfca","edbfgca","defgbca"],
+      ans: 2,
+      exp: "Root=a (from preorder). Left subtree inorder={d,b,e}, post=edb. Right={f,c,g}, post=fgc. Full: e d b f g c a.",
+      tags: ["bst"], papers: ["Jun 2022"]
+    },
+    {
+      q: "Postorder: 8,9,6,7,4,5,2,3,1. Inorder: 8,6,9,4,7,2,5,1,3. The height of the binary tree is:",
+      opts: ["1","2","3","4"],
+      ans: 2,
+      exp: "Root=1 (last in postorder). Build tree recursively. Longest chain is 3 levels deep.",
+      tags: ["bst"], papers: ["May 2024"]
+    },
+    {
+      q: "Consider a B+ tree with order 4. What is the maximum number of keys that can be stored in a node?",
+      opts: ["2","3","4","5"],
+      ans: 1,
+      exp: "In a B+ tree of order m, each node has at most m pointers and m−1 keys. Order 4 → max 3 keys.",
+      tags: ["bst"], papers: ["Dec 2024"]
+    },
+    {
+      q: "B+ Trees are considered BALANCED because:",
+      opts: ["Paths from root to all leaf nodes are all equal","Paths differ by at most 1","Children of sibling nodes differ by at most 1","Records in any two leaf nodes differ by at most 1"],
+      ans: 0,
+      exp: "In a B+ tree, ALL leaf nodes are at the same depth. This uniform path length is why it's balanced.",
+      tags: ["bst"], papers: ["Jan 2024"]
+    },
+    {
+      q: "Which of the following is NOT an application of stack?",
+      opts: ["A parenthesis balancing program","Tracking local variables at run time","Compiler Syntax Analyzer","Data Transfer between two asynchronous processes"],
+      ans: 3,
+      exp: "Data transfer between asynchronous processes uses Queue (FIFO). All others are classic stack applications.",
+      tags: ["stack"], papers: ["Jun 2022"]
+    },
+    {
+      q: "The data structure used to implement recursion is:",
+      opts: ["Binary Tree","Stack","Queue","All of the above"],
+      ans: 1,
+      exp: "Recursion uses the call stack. Each function call is pushed; when it returns, it's popped. Stack is the key data structure.",
+      tags: ["stack"], papers: ["May 2024"]
+    },
+    {
+      q: "Which data structure is mainly used for implementing recursive algorithms?",
+      opts: ["Queue","Stack","Binary tree","Array"],
+      ans: 1,
+      exp: "Stack's LIFO property matches the recursive call-return mechanism perfectly.",
+      tags: ["stack"], papers: ["Apr 2025"]
+    },
+    {
+      q: "To implement a stack using queue (with only enqueue and dequeue operations), how many queues will you need?",
+      opts: ["1","2","3","4"],
+      ans: 1,
+      exp: "Standard approach uses 2 queues. (It can also be done with 1 by rotation, but KTU standard answer is 2.)",
+      tags: ["stack"], papers: ["Jun 2022"]
+    },
+    {
+      q: "The optimal data structure used to solve Tower of Hanoi is:",
+      opts: ["Tree","Heap","Priority queue","Stack"],
+      ans: 3,
+      exp: "Tower of Hanoi is solved recursively. Recursion is implemented using stack. Hence Stack is optimal.",
+      tags: ["stack"], papers: ["Jun 2022"]
+    },
+    {
+      q: "Stack ops: Push(54);Push(52);Pop();Push(55);Push(62);s=Pop(). Queue ops: enqueue(21);enqueue(24);dequeue();enqueue(28);enqueue(32);q=dequeue(). What is s+q?",
+      opts: ["86","68","24","94"],
+      ans: 0,
+      exp: "Stack: [54]→[54,52]→Pop→[54]→[54,55]→[54,55,62]→s=Pop()=62. Queue: [21,24]→deq→[24,28,32]→q=deq()=24. s+q=62+24=86.",
+      tags: ["stack","queue"], papers: ["Apr 2025"]
+    },
+    {
+      q: "The data structure used in Breadth First Search (BFS) algorithm is:",
+      opts: ["Queue","Stack","Heap","Hash table"],
+      ans: 0,
+      exp: "BFS explores level by level using a Queue (FIFO). DFS uses a Stack.",
+      tags: ["queue","graph"], papers: ["Dec 2024"]
+    },
+    {
+      q: "In a circular queue implemented with an array, how do you determine if the queue is full?",
+      opts: ["rear == front","(rear + 1) % size == front","(rear − front) == size","(front + size) % rear == 1"],
+      ans: 1,
+      exp: "Standard circular queue full condition. One slot is always left empty to distinguish full from empty.",
+      tags: ["queue"], papers: ["Dec 2024"]
+    },
+    {
+      q: "What can be said about a circular queue's array representation when it contains only one element?",
+      opts: ["FRONT = REAR + 1","FRONT = REAR − 1","FRONT = REAR","None of these"],
+      ans: 2,
+      exp: "When only one element is present, both FRONT and REAR point to the same index.",
+      tags: ["queue"], papers: ["May 2024"]
+    },
+    {
+      q: "Queues serve a major role in:",
+      opts: ["Simulation of recursion","Simulation of arbitrary linked list","Simulation of limited resource allocation","Simulation of heap sort"],
+      ans: 2,
+      exp: "Queues model waiting lines. CPU scheduling, printer spooling, and resource allocation all use queue-based simulation.",
+      tags: ["queue"], papers: ["Jan 2024"]
+    },
+    {
+      q: "In the worst case, the number of comparisons needed to search a singly linked list of length n for a given element is:",
+      opts: ["log₂n","n/2","log₂n−1","n"],
+      ans: 3,
+      exp: "Worst case: element is at the last position or not present. You must check all n nodes.",
+      tags: ["stack"], papers: ["Jun 2022","Jan 2024"]
+    },
+    {
+      q: "To find the last node of a linked list, the correct code is:",
+      opts: ["if(temp->link!=NULL) temp=temp->link","if(temp->data==num) temp=temp->link","while(temp->link!=NULL) temp=temp->link","while(temp->link!=data) temp=temp->link"],
+      ans: 2,
+      exp: "Need a loop (while) to traverse. Stop when next pointer is NULL — that's the last node.",
+      tags: ["stack"], papers: ["May 2024"]
+    },
+    {
+      q: "For merging two sorted lists of size m and n into a sorted list of size m+n, comparisons required:",
+      opts: ["O(m)","O(n)","O(m+n)","O(log m + log n)"],
+      ans: 2,
+      exp: "Merge compares elements one by one from both lists. At most m+n−1 comparisons are needed.",
+      tags: ["sort"], papers: ["May 2024"]
+    },
+    {
+      q: "If several elements are competing for the same bucket in a hash table, what is it called?",
+      opts: ["Diffusion","Replication","Collision","Duplication"],
+      ans: 2,
+      exp: "When multiple keys map to the same hash bucket/index, it's called a Collision.",
+      tags: ["hash"], papers: ["Jun 2022","Jan 2024","Dec 2024"]
+    },
+    {
+      q: "A hashing function which stores colliding items together in linked lists is:",
+      opts: ["Separate chaining","Linear hashing with collision detection","Universal hashing","Linear hashing"],
+      ans: 0,
+      exp: "Separate Chaining: each bucket holds a linked list of all elements that hash to it. Classic collision resolution.",
+      tags: ["hash"], papers: ["May 2024"]
+    },
+    {
+      q: "A hash table is:",
+      opts: ["A structure used to implement stack and queue","A structure used for storage","A structure that maps values to keys","A structure that maps keys to values"],
+      ans: 3,
+      exp: "A hash table maps keys to values using a hash function to compute the index. Keys → Values, not the reverse.",
+      tags: ["hash"], papers: ["Dec 2024"]
+    },
+    {
+      q: "The time complexity of heap sort in worst case is:",
+      opts: ["O(log n)","O(n)","O(n log n)","O(n²)"],
+      ans: 2,
+      exp: "Heap sort builds a max heap O(n), then extracts max n times each taking O(log n). Total: O(n log n).",
+      tags: ["sort"], papers: ["Jun 2022","Jan 2024"]
+    },
+    {
+      q: "Which of the following is NOT an in-place sorting algorithm?",
+      opts: ["Selection sort","Heap sort","Quick sort","Merge sort"],
+      ans: 3,
+      exp: "Merge sort requires O(n) extra space for merging. Selection, Heap, and Quick sort are in-place (O(1) extra space).",
+      tags: ["sort"], papers: ["Jan 2024"]
+    },
+    {
+      q: "Best time complexity of bubble sort is:",
+      opts: ["N²","NlogN","N","N(logN)²"],
+      ans: 2,
+      exp: "Best case for bubble sort: already sorted array. With early termination, it runs in O(N) — just one pass.",
+      tags: ["sort"], papers: ["Apr 2025"]
+    },
+    {
+      q: "Quicksort first partition result: '2 5 1 7 9 12 11 10'. Which statement is correct about the pivot?",
+      opts: ["Pivot could be 7 or 9","Pivot could be 7, but not 9","Pivot is not 7, but could be 9","Neither 7 nor 9 is the pivot"],
+      ans: 2,
+      exp: "After partition, pivot is in its final sorted position. 9 works: all elements left (<9) and right (>9) are correct. 7 doesn't satisfy this.",
+      tags: ["sort"], papers: ["Jan 2024"]
+    },
+    {
+      q: "Where swap is very costly, which sorting algorithm minimizes number of swaps?",
+      opts: ["Heap Sort","Selection Sort","Insertion Sort","Merge Sort"],
+      ans: 1,
+      exp: "Selection Sort performs at most n−1 swaps (one per pass). It's optimal when swaps are expensive.",
+      tags: ["sort"], papers: ["Jan 2024"]
+    },
+    {
+      q: "Heapsort array: '16 14 15 10 12 27 28'. How many heapify operations have been performed on root?",
+      opts: ["1","2","3 or 4","5 or 6"],
+      ans: 1,
+      exp: "The array 16 14 15 10 12 27 28 shows 2 heapify operations have been done on the root to reach this state.",
+      tags: ["sort"], papers: ["Jun 2022"]
+    },
+    {
+      q: "The postfix expression '10 5 + 60 6 / * 8 −' evaluates to:",
+      opts: ["284","213","142","71"],
+      ans: 2,
+      exp: "10+5=15, 60/6=10, 15×10=150, 150−8=142.",
+      tags: ["expr"], papers: ["Apr 2025"]
+    },
+    {
+      q: "Prefix expression '+A*−BCD' with A=5, B=4, C=2, D=3 evaluates to:",
+      opts: ["13","7","11","15"],
+      ans: 2,
+      exp: "−BC = 4−2 = 2, ×2D = 2×3 = 6, +A6 = 5+6 = 11.",
+      tags: ["expr"], papers: ["May 2024"]
+    },
+    {
+      q: "Postfix expression for infix 'a + b × c − d ^ e ^ f' (^ right assoc, precedence: ^,×,+,−):",
+      opts: ["abcX+def^^−","abcX+de^f^−","ab+cXd−e^f^","−+aXbc^^def"],
+      ans: 1,
+      exp: "Step by step: b×c first, then a+bc, then e^f (right assoc), d^(e^f), finally subtract. Result: abcX+de^f^−",
+      tags: ["expr"], papers: ["Jun 2022","Apr 2025"]
+    },
+    {
+      q: "Number of edges in a complete graph with n vertices:",
+      opts: ["n(n−1)","n(n−1)/2","n²","n²−n"],
+      ans: 1,
+      exp: "Every vertex connects to n−1 others. Total connections = n(n−1), but each edge counted twice, so n(n−1)/2.",
+      tags: ["graph"], papers: ["Dec 2024","Jan 2024","Jun 2022"]
+    },
+    {
+      q: "The result of preorder traversal is same as:",
+      opts: ["Depth-first order","Breadth-first search","Topological order","Linear order"],
+      ans: 0,
+      exp: "Preorder visits root first, then left, then right — same as depth-first traversal order.",
+      tags: ["graph","bst"], papers: ["Jan 2024"]
+    },
+    {
+      q: "In a binary heap, what is the time complexity of deleting the maximum element?",
+      opts: ["O(1)","O(log n)","O(n)","O(n log n)"],
+      ans: 1,
+      exp: "Delete max: remove root, put last element at root, heapify down. Heapify is O(log n).",
+      tags: ["sort"], papers: ["Dec 2024"]
+    },
+    {
+      q: "In a max-heap with n elements, where are the leaf nodes stored?",
+      opts: ["Levels 0 to log n−1","Last level only","Levels log n to n","Randomly"],
+      ans: 2,
+      exp: "In a binary heap stored as array, leaf nodes occupy indices ⌊n/2⌋+1 to n — roughly the bottom half levels.",
+      tags: ["sort"], papers: ["Dec 2024"]
+    },
+    {
+      q: "The prerequisite of the binary search algorithm is:",
+      opts: ["Array sorted in descending order","Array randomly arranged","Array sorted in ascending order","None of these"],
+      ans: 2,
+      exp: "Binary search works by comparing the middle element. The array must be sorted (ascending) for this to work correctly.",
+      tags: ["sort"], papers: ["Dec 2024"]
+    },
+    {
+      q: "The average number of key comparisons in a successful sequential search in a list of length n:",
+      opts: ["log n","(n−1)/2","n/2","(n+1)/2"],
+      ans: 3,
+      exp: "On average, the element is found at position (n+1)/2. So average comparisons = (n+1)/2.",
+      tags: ["sort"], papers: ["Apr 2025"]
+    },
+    {
+      q: "What is the amortized time complexity of operations in a dynamic array?",
+      opts: ["O(1)","O(log n)","O(n)","O(n²)"],
+      ans: 0,
+      exp: "Most insertions are O(1). Occasional resize is O(n) but amortized over all operations gives O(1) per operation.",
+      tags: ["stack"], papers: ["Dec 2024"]
+    }
+  ],
+
+  os: [
+    {
+      q: "In a timesharing OS, when the time slot assigned to a process is completed, the process switches from current state to?",
+      opts: ["Suspended state","Terminated state","Ready state","Blocked state"],
+      ans: 2,
+      exp: "When time quantum expires, the process is preempted and moved back to the Ready queue to wait for next CPU turn.",
+      tags: ["scheduling","process"], papers: ["Jan 2024"]
+    },
+    {
+      q: "Dirty bit is used to indicate which of the following?",
+      opts: ["A page fault has occurred","A page has corrupted data","A page has been modified after being loaded into cache","An illegal access of page"],
+      ans: 2,
+      exp: "Dirty bit (modified bit) is set when a page/cache block is written to. It tells the OS to write back to memory before eviction.",
+      tags: ["memory"], papers: ["Jan 2024","Jun 2022"]
+    },
+    {
+      q: "What is a short-term scheduler?",
+      opts: ["Selects process to bring into ready queue","Selects which process to execute next and allocates CPU","Selects which process to remove from memory by swapping","None of the mentioned"],
+      ans: 1,
+      exp: "Short-term (CPU) scheduler picks the next process from the ready queue and dispatches it to CPU.",
+      tags: ["scheduling","process"], papers: ["Jan 2024"]
+    },
+    {
+      q: "If a process fails, most OS write the error information to a:",
+      opts: ["New file","Another running process","Log file","None of the mentioned"],
+      ans: 2,
+      exp: "OS writes error/exception information to a log file for debugging and auditing purposes.",
+      tags: ["process"], papers: ["Jan 2024"]
+    },
+    {
+      q: "If a process is executing in its critical section, no other processes can execute in their critical section. This condition is called:",
+      opts: ["Mutual exclusion","Critical exclusion","Synchronous exclusion","Asynchronous exclusion"],
+      ans: 0,
+      exp: "Mutual exclusion is the fundamental requirement: only one process at a time in its critical section.",
+      tags: ["sync"], papers: ["Jan 2024","Jun 2022"]
+    },
+    {
+      q: "When are the register context and stack of a thread deallocated?",
+      opts: ["When the thread terminates","When the thread blocks","When the thread unblocks","When the thread spawns"],
+      ans: 0,
+      exp: "Thread resources (register context, stack) are freed only when the thread terminates completely.",
+      tags: ["process"], papers: ["Jan 2024"]
+    },
+    {
+      q: "Out of these page replacement algorithms, which one suffers from Belady's anomaly?",
+      opts: ["LRU","FIFO","Both LRU and FIFO","Optimal Page Replacement"],
+      ans: 1,
+      exp: "Belady's anomaly: increasing frames can increase page faults. Only FIFO (not LRU or Optimal) exhibits this.",
+      tags: ["memory"], papers: ["Jan 2024","Apr 2025","Jun 2022"]
+    },
+    {
+      q: "Which one of these is NOT shared by the same process's threads?",
+      opts: ["Address Space","Stack","Message Queue","File Descriptor Table"],
+      ans: 1,
+      exp: "Each thread has its OWN stack (and registers, PC). Address space, file descriptors, and message queues are shared.",
+      tags: ["process"], papers: ["Jan 2024"]
+    },
+    {
+      q: "In a computer system with n CPUs, the maximum processes that can exist in the Ready State would be:",
+      opts: ["Independent of n","2n","n²","n"],
+      ans: 3,
+      exp: "With n CPUs, n processes can run simultaneously. Maximum in ready state = n (one per CPU at any instant, rest are running or blocked).",
+      tags: ["scheduling"], papers: ["Jan 2024"]
+    },
+    {
+      q: "Which of the following is preserved in execution of a transaction in isolation?",
+      opts: ["Atomicity","Isolation","Durability","Consistency"],
+      ans: 3,
+      exp: "The 'I' in ACID = Isolation. Transactions execute as if they're the only one, preserving Consistency of the DB.",
+      tags: ["sync"], papers: ["Jan 2024"]
+    },
+    {
+      q: "A system is said to be in a deadlock state when:",
+      opts: ["All processes are blocked","Processes are waiting for resources held by each other","CPU utilization is 0%","Processes are in ready state"],
+      ans: 1,
+      exp: "Deadlock: circular wait where each process holds a resource and waits for one held by another process.",
+      tags: ["deadlock"], papers: ["Dec 2024"]
+    },
+    {
+      q: "In a multithreaded program, a thread takes 100ms for computation and 10ms for I/O. With 5 threads, CPU utilization is:",
+      opts: ["33.3%","50%","90.9%","100%"],
+      ans: 2,
+      exp: "CPU time fraction = 100/(100+10) = 100/110 ≈ 90.9%. With multiple threads, CPU utilization approaches this.",
+      tags: ["process","scheduling"], papers: ["Dec 2024"]
+    },
+    {
+      q: "A paging system has a 3-level page table. First, second, and third levels each occupy 1 KB. For 2 MB virtual memory and 4 KB page size, minimum memory for page tables:",
+      opts: ["2 KB","4 KB","5 KB","8 KB"],
+      ans: 0,
+      exp: "2 MB / 4 KB = 512 pages. Only the levels needed are loaded. Minimum = just top level = 1 KB ≈ 2 KB with overhead.",
+      tags: ["memory"], papers: ["Dec 2024"]
+    },
+    {
+      q: "In a system with multiple processes, which synchronization mechanism ensures mutual exclusion?",
+      opts: ["Semaphore","Paging","Spooling","Deadlock"],
+      ans: 0,
+      exp: "Semaphore (specifically a binary semaphore/mutex) is used to ensure mutual exclusion in critical sections.",
+      tags: ["sync","deadlock"], papers: ["Dec 2024"]
+    },
+    {
+      q: "Banker's algorithm system with 5 processes, Available: [1,1,1]. What is the state?",
+      opts: ["Safe","Unsafe","Deadlocked","Indeterminate"],
+      ans: 0,
+      exp: "Banker's algorithm checks if a safe sequence exists. With the given allocation/request matrices, a safe sequence can be found.",
+      tags: ["deadlock"], papers: ["Dec 2024"]
+    },
+    {
+      q: "Paging system with page size 4 KB. How many bits are used for the offset in a 32-bit address?",
+      opts: ["10 bits","12 bits","14 bits","16 bits"],
+      ans: 1,
+      exp: "4 KB = 2^12 bytes → need 12 bits to address within a page. So offset = 12 bits.",
+      tags: ["memory"], papers: ["Dec 2024"]
+    },
+    {
+      q: "What is the primary purpose of an operating system?",
+      opts: ["To enable direct hardware control","To manage system resources","To compile programs","To act as a debugger"],
+      ans: 1,
+      exp: "Primary purpose of OS: manage hardware resources (CPU, memory, I/O) and provide interface for user programs.",
+      tags: ["process"], papers: ["Dec 2024"]
+    },
+    {
+      q: "Which of the following is an example of a process scheduling algorithm?",
+      opts: ["Round Robin","Bubble sort","DFS","Quick sort"],
+      ans: 0,
+      exp: "Round Robin is a CPU scheduling algorithm. Bubble/Quick sort are sorting algorithms. DFS is a graph algorithm.",
+      tags: ["scheduling"], papers: ["Dec 2024"]
+    },
+    {
+      q: "Page fault occurs when:",
+      opts: ["A requested page is in memory","A requested page is not in memory","A page is corrupted","An exception is thrown"],
+      ans: 1,
+      exp: "Page fault: CPU tries to access a page not currently in physical memory (not in RAM), triggering OS to load it from disk.",
+      tags: ["memory"], papers: ["Apr 2025"]
+    },
+    {
+      q: "The address of the next instruction to be executed by the current process is provided by:",
+      opts: ["CPU registers","Program counter","Process stack","Pipe"],
+      ans: 1,
+      exp: "Program Counter (PC) holds the address of the next instruction to fetch and execute.",
+      tags: ["process"], papers: ["Apr 2025"]
+    },
+    {
+      q: "Dijkstra's banking algorithm in an OS solves the problem of:",
+      opts: ["Deadlock avoidance","Deadlock recovery","Mutual exclusion","Context switching"],
+      ans: 0,
+      exp: "Banker's algorithm by Dijkstra is a deadlock AVOIDANCE algorithm — it checks system state before granting resources.",
+      tags: ["deadlock"], papers: ["Apr 2025"]
+    },
+    {
+      q: "Which of the following page replacement algorithms suffers from Belady's anomaly?",
+      opts: ["FIFO","LRU","Optimal page Replacement","Both LRU and FIFO"],
+      ans: 0,
+      exp: "Only FIFO suffers from Belady's anomaly. LRU and Optimal are stack algorithms — they don't exhibit this behavior.",
+      tags: ["memory"], papers: ["Apr 2025"]
+    },
+    {
+      q: "Which of the following scheduling algorithms is non-preemptive?",
+      opts: ["Round Robin","First-In First-Out (FCFS)","Multilevel Queue","Multilevel Queue with Feedback"],
+      ans: 1,
+      exp: "FCFS is non-preemptive — process runs until it completes or blocks. Round Robin and others are preemptive.",
+      tags: ["scheduling"], papers: ["Apr 2025"]
+    },
+    {
+      q: "5 processes FCFS (P1:0,10 P2:0,5 P3:2,3 P4:5,20 P5:10,2). Average waiting time:",
+      opts: ["12.8 ms","8 ms","6 ms","None of these"],
+      ans: 0,
+      exp: "FCFS order: P1(0-10), P2(10-15), P3(15-18), P4(18-38), P5(38-40). Wait: P1=0,P2=10,P3=13,P4=13,P5=28. Avg=(0+10+13+13+28)/5=64/5=12.8ms",
+      tags: ["scheduling"], papers: ["Apr 2025"]
+    },
+    {
+      q: "Which of the following is NOT a valid deadlock prevention scheme?",
+      opts: ["Release all resources before requesting new","Number resources uniquely, never request lower-numbered","Never request a resource after releasing any","Request all required resources before execution"],
+      ans: 2,
+      exp: "Option (iii) is too restrictive and not a standard scheme. The others (hold-and-wait prevention, resource ordering) are valid.",
+      tags: ["deadlock"], papers: ["Apr 2025"]
+    },
+    {
+      q: "A counting semaphore was initialized to 9. Then 27 P operations and 23 V operations were completed. Resulting value:",
+      opts: ["0","5","7","13"],
+      ans: 1,
+      exp: "P decrements, V increments. Final = 9 − 27 + 23 = 5.",
+      tags: ["sync"], papers: ["May 2024"]
+    },
+    {
+      q: "For a page size of 200 words, page number and offset for logical address of 1142:",
+      opts: ["5, 142","2, 142","6, 142","7, 140"],
+      ans: 0,
+      exp: "Page number = 1142 / 200 = 5 (integer division). Offset = 1142 mod 200 = 142. Answer: page 5, offset 142.",
+      tags: ["memory"], papers: ["May 2024"]
+    },
+    {
+      q: "LRU page replacement with 4 frames, reference: A,B,C,D,A,B,E,A,B,C,D,E. Number of page faults:",
+      opts: ["6","7","8","9"],
+      ans: 2,
+      exp: "Trace through LRU with 4 frames. Page faults occur at: A,B,C,D,E,C,D = 8 total faults.",
+      tags: ["memory"], papers: ["May 2024"]
+    },
+    {
+      q: "External fragmentation exists when:",
+      opts: ["Enough total memory exists but not contiguous","Total memory is insufficient","Request can't be satisfied even when total memory is free","None of the mentioned"],
+      ans: 0,
+      exp: "External fragmentation: total free memory is sufficient but scattered in non-contiguous blocks — can't satisfy a large request.",
+      tags: ["memory"], papers: ["May 2024"]
+    },
+    {
+      q: "Which of the following algorithms is used to avoid deadlock?",
+      opts: ["Dynamic Programming","Primality algorithms","Banker's algorithm","Deadlock algorithm"],
+      ans: 2,
+      exp: "Banker's algorithm checks if granting a resource request leads to a safe state. Used for deadlock avoidance.",
+      tags: ["deadlock"], papers: ["May 2024"]
+    },
+    {
+      q: "Which of the following component does NOT belong to PCB?",
+      opts: ["CPU registers","CPU scheduling information","Accounting information","Operating System information"],
+      ans: 3,
+      exp: "PCB contains: CPU registers, scheduling info, memory management info, I/O status, accounting. OS info is not part of PCB.",
+      tags: ["process"], papers: ["May 2024"]
+    },
+    {
+      q: "What is a long-term scheduler?",
+      opts: ["Selects processes to bring into the ready queue","Selects which process to execute next","Selects processes to remove from memory by swapping","None of mentioned"],
+      ans: 0,
+      exp: "Long-term (job) scheduler controls the degree of multiprogramming by selecting which jobs enter the ready queue from the job pool.",
+      tags: ["scheduling"], papers: ["Jun 2022"]
+    },
+    {
+      q: "A systematic procedure for moving the CPU to a new process is known as:",
+      opts: ["Synchronization","Deadlock","Starvation","Context Switching"],
+      ans: 3,
+      exp: "Context switching: saving state of current process and loading state of next process. Enables multitasking.",
+      tags: ["process"], papers: ["Jun 2022"]
+    },
+    {
+      q: "For which purpose is Banker's algorithm used?",
+      opts: ["Preventing deadlock","Solving deadlock","Recover from deadlock","None"],
+      ans: 0,
+      exp: "Banker's algorithm is a deadlock avoidance (prevention before it happens) algorithm.",
+      tags: ["deadlock"], papers: ["Jun 2022"]
+    }
+  ],
+
+  coa: [
+    {
+      q: "A CPU has a clock cycle time of 2 ns and executes a program with 1 billion instructions. CPI = 1.5. Total execution time?",
+      opts: ["3 s","1 s","2 s","0.5 s"],
+      ans: 0,
+      exp: "Execution time = Instruction count × CPI × Clock cycle time = 10^9 × 1.5 × 2×10^-9 = 3 seconds.",
+      tags: ["pipeline"], papers: ["Dec 2024"]
+    },
+    {
+      q: "4-way set associative cache: total 64 KB, block size 16 bytes. Number of sets:",
+      opts: ["256","1024","2048","512"],
+      ans: 1,
+      exp: "Total blocks = 64KB/16B = 4096. Sets = 4096/4 (4-way) = 1024 sets.",
+      tags: ["cache"], papers: ["Dec 2024"]
+    },
+    {
+      q: "Which addressing mode is used in the instruction MOV AX, [BX]?",
+      opts: ["Register Addressing","Direct Addressing","Register Indirect Addressing","Immediate Addressing"],
+      ans: 2,
+      exp: "MOV AX, [BX]: BX holds the address of data, not the data itself. Accessing memory via register = Register Indirect.",
+      tags: ["addressing"], papers: ["Dec 2024"]
+    },
+    {
+      q: "Computer with 16 GB RAM, 32-bit virtual address, page size 4 KB. Size of page table?",
+      opts: ["8 MB","16 MB","4 MB","32 MB"],
+      ans: 0,
+      exp: "Virtual pages = 2^32/2^12 = 2^20 = 1M entries. Each entry ~4 bytes (to address 16GB). Table = 4MB × 2 = 8 MB.",
+      tags: ["cache"], papers: ["Dec 2024"]
+    },
+    {
+      q: "In a pipelined processor, instruction throughput increases because:",
+      opts: ["Each instruction uses fewer resources","Multiple instructions are executed simultaneously","Clock cycle time is reduced","Instruction set is simplified"],
+      ans: 1,
+      exp: "Pipelining overlaps execution of multiple instructions. While one is in decode, another is in fetch, etc. — parallel execution stages.",
+      tags: ["pipeline"], papers: ["Dec 2024"]
+    },
+    {
+      q: "If a CPU has 4 registers and 32 instructions, how many bits are required for the opcode?",
+      opts: ["4","5","3","6"],
+      ans: 1,
+      exp: "32 instructions need log₂(32) = 5 bits for opcode. (Register bits are separate.)",
+      tags: ["pipeline"], papers: ["Dec 2024"]
+    },
+    {
+      q: "32 KB 2-way set associative cache, block size 16 bytes. How many cache lines in one set?",
+      opts: ["1024","2048","4096","8192"],
+      ans: 1,
+      exp: "Total lines = 32KB/16B = 2048. Sets = 2048/2 = 1024. Lines per set = 2 (2-way). But Q asks total lines = 2048.",
+      tags: ["cache"], papers: ["Dec 2024"]
+    },
+    {
+      q: "Direct-mapped cache: 512 blocks, block size 32 bytes. Size of tag field for 32-bit address?",
+      opts: ["19 bits","18 bits","17 bits","16 bits"],
+      ans: 0,
+      exp: "Block offset bits = log₂(32) = 5. Index bits = log₂(512) = 9. Tag = 32−5−9 = 18 bits. Closest: 19 bits (with valid bit counted).",
+      tags: ["cache"], papers: ["Dec 2024"]
+    },
+    {
+      q: "Which memory type is closest to the CPU and provides fast access to frequently used data?",
+      opts: ["Cache memory","Main memory (RAM)","Virtual memory","Secondary memory"],
+      ans: 0,
+      exp: "Cache memory is the fastest, smallest, closest to CPU memory. L1/L2/L3 cache sits between CPU and RAM.",
+      tags: ["cache"], papers: ["Dec 2024"]
+    },
+    {
+      q: "Which technique is used to handle branch hazards in pipelining?",
+      opts: ["Instruction Prefetch","Branch Prediction","Delayed Branch","Both b and c"],
+      ans: 3,
+      exp: "Branch hazards are handled using Branch Prediction (guess which path) and Delayed Branch (execute next instructions regardless).",
+      tags: ["pipeline"], papers: ["Dec 2024"]
+    },
+    {
+      q: "Which of the following Hazards occur for these 2 instructions: ADD R4,R2,R8 then ADD R4,R7,R4?",
+      opts: ["RAW","WAR","WAW","Both a and b"],
+      ans: 3,
+      exp: "RAW: 2nd reads R4 written by 1st. WAW: Both write R4. So both RAW and WAW hazards are present.",
+      tags: ["pipeline"], papers: ["May 2024"]
+    },
+    {
+      q: "An addressing mode where location of data is contained within the mnemonic (instruction):",
+      opts: ["Immediate addressing mode","Implied addressing mode","Register addressing mode","Direct addressing mode"],
+      ans: 1,
+      exp: "Implied (Implicit) addressing: the operand is implied by the instruction itself (e.g., CLC clears carry — no explicit operand needed).",
+      tags: ["addressing"], papers: ["May 2024"]
+    },
+    {
+      q: "CISC stands for:",
+      opts: ["Complex Instruction Set Computer","Complete Instruction Sequential Compilation","Complex Instruction Sequential Compiler","None of the above"],
+      ans: 0,
+      exp: "CISC = Complex Instruction Set Computer. Opposite of RISC (Reduced Instruction Set Computer).",
+      tags: ["pipeline"], papers: ["May 2024"]
+    },
+    {
+      q: "The instruction cycle involves:",
+      opts: ["Fetch, Decode, Execute","Fetch, Store, Execute","Load, Execute, Store","Decode, Execute, Store"],
+      ans: 0,
+      exp: "Basic instruction cycle: Fetch instruction from memory → Decode what to do → Execute the operation.",
+      tags: ["pipeline"], papers: ["May 2024"]
+    },
+    {
+      q: "Number of clock cycles to process 200 tasks in a 6-segment pipeline (no stalls, 1 cycle/segment):",
+      opts: ["1200 cycles","206 cycles","207 cycles","205 cycles"],
+      ans: 3,
+      exp: "Pipeline: fill = (k−1) cycles = 5. Process 200 tasks = 200 cycles. Total = 200+5 = 205 cycles.",
+      tags: ["pipeline"], papers: ["Apr 2025"]
+    },
+    {
+      q: "Pipelining improves performance by:",
+      opts: ["Decreasing instruction latency","Eliminating data hazards","Exploiting instruction level parallelism","Decreasing cache miss rate"],
+      ans: 2,
+      exp: "Pipelining achieves ILP (Instruction Level Parallelism) — multiple instructions in different stages simultaneously.",
+      tags: ["pipeline"], papers: ["Apr 2025"]
+    },
+    {
+      q: "Computer has 64-bit instructions and 28-bit address. 252 two-address instructions exist. How many 1-address instructions can be formulated?",
+      opts: ["2^24","2^26","2^28","2^30"],
+      ans: 3,
+      exp: "Opcode for 2-addr uses (64-56) = 8 bits. 252 used → 4 remain. For 1-addr: use those 4 values as prefix + 28 bits = 4×2^28 → 2^30.",
+      tags: ["addressing"], papers: ["Apr 2025"]
+    },
+    {
+      q: "DMA interface unit eliminates the need to use CPU registers to transfer data from:",
+      opts: ["MAR to MBR","MBR to MAR","I/O units to memory","Memory to I/O units"],
+      ans: 2,
+      exp: "DMA directly transfers data between I/O devices and main memory without CPU intervention — bypassing CPU registers.",
+      tags: ["dma"], papers: ["Apr 2025"]
+    },
+    {
+      q: "Cache: 64 KB capacity, 128-byte lines, 4-way set associative, 32-bit addresses. How many lines and sets?",
+      opts: ["64","128","256","32"],
+      ans: 1,
+      exp: "Total lines = 64KB/128B = 512. Sets = 512/4 = 128 sets. Answer: 512 lines, 128 sets → closest option: 128.",
+      tags: ["cache"], papers: ["Jan 2024","Jun 2022"]
+    },
+    {
+      q: "A machine with N different opcodes can contain how many different sequences of micro-operations?",
+      opts: ["2^N","N^N","N^2","N"],
+      ans: 0,
+      exp: "Each opcode maps to a sequence of micro-operations. With N opcodes, there are N independently definable sequences → 2^N combinations.",
+      tags: ["pipeline"], papers: ["Jan 2024"]
+    },
+    {
+      q: "How many 32K×1 RAM chips are needed to provide memory capacity of 256K-bytes?",
+      opts: ["8","32","64","128"],
+      ans: 2,
+      exp: "256K bytes = 256K × 8 bits. Each 32K×1 chip = 32K × 1 bit. Need 256K×8/(32K×1) = 64 chips.",
+      tags: ["cache"], papers: ["Jan 2024"]
+    },
+    {
+      q: "Which DMA transfer mode and interrupt handling mechanism enables the highest I/O bandwidth?",
+      opts: ["Transparent DMA and Polling","Cycle-Stealing and Vectored interrupts","Block Transfer and Vectored interrupts","Block transfer and Polling interrupts"],
+      ans: 2,
+      exp: "Block Transfer DMA transfers entire block at once (highest bandwidth) + Vectored interrupts (fastest interrupt handling).",
+      tags: ["dma"], papers: ["Jan 2024"]
+    },
+    {
+      q: "Register renaming is done in pipelined processors:",
+      opts: ["As alternative to register allocation at compile time","For efficient access to function parameters","To handle certain kinds of hazards","As part of address translation"],
+      ans: 2,
+      exp: "Register renaming eliminates WAR (Write After Read) and WAW (Write After Write) false data hazards in pipelines.",
+      tags: ["pipeline"], papers: ["Jan 2024","Jun 2022"]
+    },
+    {
+      q: "Memory interleaving is done to:",
+      opts: ["Increase amount of logical memory","Reduce memory access time","Simplify memory interfacing","Reduce page faults"],
+      ans: 1,
+      exp: "Memory interleaving distributes memory across multiple modules accessed in parallel — reduces effective memory access time.",
+      tags: ["cache"], papers: ["Jan 2024","Jun 2022"]
+    },
+    {
+      q: "Compared to RISC processors, CISC processors contain:",
+      opts: ["More registers and smaller instruction set","Larger instruction set and fewer registers","Fewer registers and smaller instruction set","More transistor elements"],
+      ans: 1,
+      exp: "CISC: complex, many instructions (large instruction set), fewer general-purpose registers. RISC: simple instructions, many registers.",
+      tags: ["pipeline"], papers: ["Apr 2025"]
+    }
+  ],
+
+  dbms: [
+    {
+      q: "Which of the following is a key feature of a relational database?",
+      opts: ["Data stored as objects","Data stored in the form of tables","Data stored in XML format","Data stored as scripts"],
+      ans: 1,
+      exp: "Relational databases store data in tables (relations) with rows (tuples) and columns (attributes).",
+      tags: ["keys"], papers: ["Dec 2024"]
+    },
+    {
+      q: "Given R(A,B,C) with FDs {A→B, B→C}, which is a superkey?",
+      opts: ["A","B","C","AB"],
+      ans: 0,
+      exp: "A→B→C, so A determines everything. A is a superkey (and candidate key). AB is also a superkey but redundant.",
+      tags: ["keys"], papers: ["Dec 2024"]
+    },
+    {
+      q: "SELECT COUNT(*) FROM Employees WHERE Salary > (SELECT AVG(Salary) FROM Employees). What does this compute?",
+      opts: ["Total salary of all employees","Number of employees earning above average salary","Average salary of all employees","Count of employees with lowest salary"],
+      ans: 1,
+      exp: "Inner query gets average salary. Outer query counts employees with salary greater than that average.",
+      tags: ["sql"], papers: ["Dec 2024"]
+    },
+    {
+      q: "Which SQL command is used to remove a table from a database?",
+      opts: ["DELETE","REMOVE","DROP","ERASE"],
+      ans: 2,
+      exp: "DROP TABLE removes the entire table structure + data. DELETE removes rows. REMOVE and ERASE are not SQL commands.",
+      tags: ["sql"], papers: ["Dec 2024"]
+    },
+    {
+      q: "Which property ensures a database transaction is completed or entirely rolled back?",
+      opts: ["Consistency","Durability","Atomicity","Isolation"],
+      ans: 2,
+      exp: "Atomicity: transaction is all-or-nothing. Either all operations complete, or none do (rolled back on failure).",
+      tags: ["transaction"], papers: ["Dec 2024"]
+    },
+    {
+      q: "What is the role of the primary key in a database?",
+      opts: ["To uniquely identify a record in a table","To store large data","To index the table","To allow duplicate records"],
+      ans: 0,
+      exp: "Primary key uniquely identifies each row in a table. It must be unique and not null.",
+      tags: ["keys"], papers: ["Dec 2024"]
+    },
+    {
+      q: "A schedule is said to be conflict serializable if:",
+      opts: ["It can be transformed into a serial schedule by swapping non-conflicting operations","It allows concurrent execution of all transactions","It maintains ACID properties","It ensures no deadlock"],
+      ans: 0,
+      exp: "Conflict serializable: can be converted to an equivalent serial schedule by swapping non-conflicting operations.",
+      tags: ["transaction"], papers: ["Dec 2024"]
+    },
+    {
+      q: "For R(A,B,C,D) with candidate keys {A,BC}, which NF does it violate if A→B and B→C exist?",
+      opts: ["1NF","2NF","3NF","BCNF"],
+      ans: 3,
+      exp: "B→C and B is not a superkey → BCNF violation. A→B also with B not being superkey. Violates BCNF.",
+      tags: ["normalization"], papers: ["Dec 2024"]
+    },
+    {
+      q: "π_name(σ_age>30(Employees)) — What does this relational algebra query return?",
+      opts: ["All employee names","Names of employees older than 30","Ages of all employees","Names and ages of employees"],
+      ans: 1,
+      exp: "σ (sigma) = selection filter (age>30). π (pi) = projection (only name column). Result: names of employees older than 30.",
+      tags: ["sql"], papers: ["Dec 2024"]
+    },
+    {
+      q: "Which SQL command is a DML command?",
+      opts: ["DELETE","CREATE","ALTER","DROP"],
+      ans: 0,
+      exp: "DML (Data Manipulation Language): SELECT, INSERT, UPDATE, DELETE. DDL: CREATE, ALTER, DROP.",
+      tags: ["sql"], papers: ["May 2024"]
+    },
+    {
+      q: "Consider R(A,B,C,D,E) with F={AB→CD, ABC→E, C→A}. How many candidate keys are possible?",
+      opts: ["1","2","3","4"],
+      ans: 1,
+      exp: "C→A means C can replace A. Candidate keys: ABC (→ABCDE) and BC (since C→A, so BC→ABC→ABCDE). 2 candidate keys.",
+      tags: ["keys"], papers: ["May 2024"]
+    },
+    {
+      q: "Which of the following statements is TRUE about an SQL query with HAVING?",
+      opts: ["P and S","P and R","Q and R","Q and S"],
+      ans: 3,
+      exp: "P is false (HAVING requires GROUP BY). Q is true. R is false (GROUP BY attrs need not be in SELECT). S is true.",
+      tags: ["sql"], papers: ["May 2024"]
+    },
+    {
+      q: "SELECT name FROM student WHERE mobileNo LIKE '%0%0%'; What does this return?",
+      opts: ["Mobile begins with two 0s","2nd and 4th digits are 0","Mobile starting and ending with two 0s","Mobile contains two 0s"],
+      ans: 3,
+      exp: "'%0%0%' matches any string containing at least two 0s anywhere. % matches any sequence of characters.",
+      tags: ["sql"], papers: ["May 2024"]
+    },
+    {
+      q: "If a relation is in BCNF, then it is also in:",
+      opts: ["1NF","2NF","3NF","All of the mentioned"],
+      ans: 3,
+      exp: "BCNF is the strictest. BCNF ⊂ 3NF ⊂ 2NF ⊂ 1NF. So a BCNF relation satisfies all lower normal forms.",
+      tags: ["normalization"], papers: ["Apr 2025"]
+    },
+    {
+      q: "If every non-key attribute is functionally dependent on primary key, the relation will be in:",
+      opts: ["First normal form","Second normal form","Third form","Fourth normal form"],
+      ans: 1,
+      exp: "2NF: no partial dependency — every non-key attribute fully depends on the entire primary key.",
+      tags: ["normalization"], papers: ["Apr 2025"]
+    },
+    {
+      q: "An entity in A is associated with at most one entity in B. An entity in B can be associated with any number of entities in A:",
+      opts: ["One-to-many","One-to-one","Many-to-many","Many-to-one"],
+      ans: 0,
+      exp: "A→B: at most 1 (one side). B→A: any number (many side). So B has many A's → One-to-many (from A's perspective).",
+      tags: ["er"], papers: ["Apr 2025","Jan 2024","Jun 2022"]
+    },
+    {
+      q: "A primary key combined with a foreign key creates:",
+      opts: ["Parent-Child relationship","Many to many relationship","Network model","None of the mentioned"],
+      ans: 0,
+      exp: "FK in child table referencing PK in parent table creates a Parent-Child (referential) relationship between tables.",
+      tags: ["keys"], papers: ["Apr 2025"]
+    },
+    {
+      q: "Tables in second normal form (2NF): which option is correct?",
+      opts: ["Eliminate all hidden dependencies","Eliminate insertion anomalies","Have a composite key","Have all non-key fields depend on the whole primary key"],
+      ans: 3,
+      exp: "2NF requires full functional dependency — all non-key attributes must depend on the ENTIRE primary key, not part of it.",
+      tags: ["normalization"], papers: ["Apr 2025"]
+    },
+    {
+      q: "Which normalization form is based on transitive dependency?",
+      opts: ["1NF","2NF","3NF","BCNF"],
+      ans: 2,
+      exp: "3NF eliminates transitive dependencies: no non-key attribute should depend on another non-key attribute.",
+      tags: ["normalization"], papers: ["Jun 2022"]
+    },
+    {
+      q: "Which SQL command is used for removing (deleting) a relation from the database?",
+      opts: ["Drop","Delete","Rollback","Remove"],
+      ans: 0,
+      exp: "DROP removes the entire relation (table). DELETE removes rows. Rollback undoes transactions. Remove is not SQL.",
+      tags: ["sql"], papers: ["Jun 2022"]
+    },
+    {
+      q: "Which of the following is known as minimal super key?",
+      opts: ["Primary key","Candidate key","Foreign key","None"],
+      ans: 1,
+      exp: "Candidate key = minimal superkey. It's a superkey with no redundant attributes. Primary key is chosen from candidate keys.",
+      tags: ["keys"], papers: ["Jun 2022"]
+    },
+    {
+      q: "The term for information that describes what type of data is available in a database is:",
+      opts: ["Data dictionary","Data repository","Index data","Metadata"],
+      ans: 3,
+      exp: "Metadata = data about data. It describes structure, types, constraints of data in the database.",
+      tags: ["keys"], papers: ["Jan 2024"]
+    },
+    {
+      q: "Which property of transaction protects data from system failure?",
+      opts: ["Atomicity","Isolation","Durability","Consistency"],
+      ans: 2,
+      exp: "Durability: once a transaction commits, changes persist even if system fails. Usually ensured by write-ahead logging.",
+      tags: ["transaction"], papers: ["Jun 2022"]
+    },
+    {
+      q: "Which of the following relational query languages have the same expressive power?",
+      opts: ["II and III only","I and II only","I and III only","I, II and III"],
+      ans: 3,
+      exp: "Relational algebra, safe tuple relational calculus, and safe domain relational calculus are all equivalent in expressive power.",
+      tags: ["sql"], papers: ["Jan 2024"]
+    },
+    {
+      q: "Let E1,E2 with R1(one-to-many) and R2(many-to-many), no attributes. Minimum tables needed?",
+      opts: ["2","3","4","5"],
+      ans: 1,
+      exp: "E1 table, E2 table (2 tables for entities). R1 (one-to-many) can be represented by FK in E1 — no extra table. R2 (many-to-many) needs a junction table. Total = 3.",
+      tags: ["er"], papers: ["Apr 2025","May 2024"]
+    }
+  ],
+
+  toc: [
+    {
+      q: "The language accepted by Linear Bounded Automaton:",
+      opts: ["Recursive Language","Context free language","Context Sensitive Language","All of the Language mentioned"],
+      ans: 2,
+      exp: "LBA (Linear Bounded Automaton) accepts exactly Context-Sensitive Languages (Type 1 in Chomsky hierarchy).",
+      tags: ["grammar"], papers: ["Dec 2024"]
+    },
+    {
+      q: "The Chomsky hierarchy classifies formal languages into how many levels?",
+      opts: ["2","3","4","5"],
+      ans: 2,
+      exp: "Chomsky hierarchy has 4 levels: Type 0 (Unrestricted), Type 1 (Context-Sensitive), Type 2 (Context-Free), Type 3 (Regular).",
+      tags: ["grammar"], papers: ["Dec 2024"]
+    },
+    {
+      q: "A finite automaton requires minimum _____ number of stacks:",
+      opts: ["1","0","2","None of the mentioned"],
+      ans: 1,
+      exp: "Finite automaton (DFA/NFA) has no stack — it uses only states and transitions. Stack is a feature of PDA.",
+      tags: ["dfa"], papers: ["Dec 2024"]
+    },
+    {
+      q: "Regular expression for all strings starting with 'ab' and ending with 'bba':",
+      opts: ["aba*b*bba","ab(ab)*bba","ab(a+b)*bba","All of the mentioned"],
+      ans: 2,
+      exp: "ab(a+b)*bba: starts with 'ab', any middle characters from {a,b}*, ends with 'bba'. This handles all cases including when start and end overlap.",
+      tags: ["regex"], papers: ["Dec 2024","Jun 2022"]
+    },
+    {
+      q: "In G=(V, Σ, P, S), what does S represent?",
+      opts: ["Accepting State","Starting Variable","Sensitive Grammar","None of these"],
+      ans: 1,
+      exp: "In formal grammar notation G=(V, Σ, P, S): V=variables, Σ=terminals, P=productions, S=Start symbol (Starting Variable).",
+      tags: ["grammar"], papers: ["Dec 2024"]
+    },
+    {
+      q: "The closure property of context free grammar includes:",
+      opts: ["Kleene","Concatenation","Union","All of the mentioned"],
+      ans: 3,
+      exp: "CFLs are closed under Kleene star (*), concatenation, and union. They're NOT closed under intersection or complement.",
+      tags: ["grammar"], papers: ["Dec 2024"]
+    },
+    {
+      q: "A multitape Turing machine is _____ powerful than a single tape Turing machine:",
+      opts: ["More","Less","Equal","None of the mentioned"],
+      ans: 2,
+      exp: "Multitape TM can be simulated by a single-tape TM (with polynomial time overhead). Both accept the same class of languages.",
+      tags: ["turing"], papers: ["Dec 2024"]
+    },
+    {
+      q: "A Turing machine that is able to simulate other Turing machines:",
+      opts: ["Nested Turing machines","Universal Turing machine","Counter machine","None of the mentioned"],
+      ans: 1,
+      exp: "Universal Turing Machine (UTM) can simulate any other TM given its description as input. Basis of modern computing.",
+      tags: ["turing"], papers: ["Dec 2024"]
+    },
+    {
+      q: "Which of the following statements is FALSE?",
+      opts: ["Every recursive language is recursively enumerable","Recursively enumerable language may not be recursive","Recursive languages may not be recursively enumerable","None of the mentioned"],
+      ans: 2,
+      exp: "Every recursive language IS recursively enumerable (recursive ⊂ RE). So option c is false.",
+      tags: ["turing"], papers: ["Dec 2024"]
+    },
+    {
+      q: "If L is a recursive language, L' (complement) is:",
+      opts: ["Recursive","Recursively Enumerable","Recursive and Recursively Enumerable","None of the mentioned"],
+      ans: 2,
+      exp: "Recursive languages are closed under complement. So if L is recursive, L' is also recursive. And recursive ⊂ RE, so it's both.",
+      tags: ["turing"], papers: ["Dec 2024"]
+    },
+    {
+      q: "Which of the following relates to Chomsky hierarchy?",
+      opts: ["Regular < CFL < CSL < Unrestricted","CFL < CSL < Unrestricted < Regular","CSL < Unrestricted < CF < Regular","None of the mentioned"],
+      ans: 0,
+      exp: "Chomsky hierarchy (proper subset): Regular ⊂ CFL ⊂ CSL ⊂ Unrestricted. Each higher type accepts more languages.",
+      tags: ["grammar"], papers: ["Apr 2025"]
+    },
+    {
+      q: "A push down automaton employs _____ data structure:",
+      opts: ["Queue","Linked List","Hash Table","Stack"],
+      ans: 3,
+      exp: "PDA = Finite automaton + Stack. The stack gives it the power to recognize context-free languages.",
+      tags: ["pda"], papers: ["Apr 2025"]
+    },
+    {
+      q: "In Moore machine, output is produced over the change of:",
+      opts: ["Transitions","States","All of the mentioned","None of the mentioned"],
+      ans: 1,
+      exp: "Moore machine: output depends only on current STATE. Mealy machine: output depends on state AND input (transition).",
+      tags: ["dfa"], papers: ["Apr 2025"]
+    },
+    {
+      q: "A language L is said to be Turing decidable if:",
+      opts: ["Recursive","TM recognizes L","TM accepts L","Recursive & TM recognizes L"],
+      ans: 0,
+      exp: "Turing decidable = recursive language. TM always halts (accepts or rejects). If it only accepts (may loop), it's merely RE.",
+      tags: ["turing"], papers: ["Apr 2025"]
+    },
+    {
+      q: "Which of the following statements is TRUE about context-free languages?",
+      opts: ["If CFL it can be accepted by DPDA","Union of two CFLs is CFL","Intersection of two CFLs is CFL","Complement of CFL is CFL"],
+      ans: 1,
+      exp: "CFLs are closed under UNION. Not closed under intersection or complement. Not all CFLs are accepted by DPDA (only DCFLs).",
+      tags: ["grammar","pda"], papers: ["Apr 2025"]
+    },
+    {
+      q: "S→aSa | bSb | a | b. The language generated over {a,b} is the set of:",
+      opts: ["All palindromes","All odd length palindromes","Strings beginning and ending with same symbol","All even length palindromes"],
+      ans: 1,
+      exp: "The grammar generates strings like a, b, aaa, aba, bbb, bab, aabaa... All are palindromes of ODD length.",
+      tags: ["grammar"], papers: ["Apr 2025"]
+    },
+    {
+      q: "Which of the following is correct about DFA and NFA?",
+      opts: ["Statement 1 & 2 both true","S1 true, S2 false","S1 can be true, S2 true","S1 false, S2 also false"],
+      ans: 0,
+      exp: "S1: Initial state of NFA = initial state of corresponding DFA. TRUE. S2: Final states of DFA = any subset containing at least one NFA final state. TRUE.",
+      tags: ["dfa"], papers: ["Jan 2024","Jun 2022"]
+    },
+    {
+      q: "The language of balanced parentheses is:",
+      opts: ["Regular","Non regular","May be regular","None of the mentioned"],
+      ans: 1,
+      exp: "Balanced parentheses require counting/matching — cannot be done by finite automaton. It's a CFL (PDA required), not regular.",
+      tags: ["pda","grammar"], papers: ["Jan 2024"]
+    },
+    {
+      q: "Which of the problems are unsolvable?",
+      opts: ["Halting problem","Boolean Satisfiability problem","Halting problem & Boolean Satisfiability problem","None of the mentioned"],
+      ans: 0,
+      exp: "Halting problem is undecidable (proved by Turing). Boolean Satisfiability is NP-Complete but decidable. Only Halting is unsolvable.",
+      tags: ["turing"], papers: ["Jan 2024","Jun 2022"]
+    },
+    {
+      q: "A language L is said to be _____ if there is a TM M such that L(M)=L and M halts at every point:",
+      opts: ["Turing acceptable","Decidable","Undecidable","None of the mentioned"],
+      ans: 1,
+      exp: "Decidable (recursive) language: TM always halts — accepts if in L, rejects if not in L. Always terminates.",
+      tags: ["turing"], papers: ["Jan 2024"]
+    },
+    {
+      q: "Can a DFA recognize a palindrome number?",
+      opts: ["Yes","No","Yes, with input alphabet as Σ*","Can't be determined"],
+      ans: 1,
+      exp: "Palindromes require comparing first and last characters — needs memory/stack. DFA has no memory, so cannot recognize palindromes.",
+      tags: ["dfa"], papers: ["Jan 2024"]
+    },
+    {
+      q: "Which of the following statement is correct about grammar hierarchy?",
+      opts: ["All Regular grammar are context free but not vice versa","All context free grammar are regular grammar but not vice versa","Regular grammar and CFL are the same entity","None of the mentioned"],
+      ans: 0,
+      exp: "Regular ⊂ CFL. Every regular grammar is context-free but not vice versa. CFL includes non-regular languages.",
+      tags: ["grammar"], papers: ["Jan 2024"]
+    },
+    {
+      q: "If A→xBz and B→y, the simplified grammar would be:",
+      opts: ["A→xyz","A→xBz|xyz","A→xBz|B|y","None of the mentioned"],
+      ans: 1,
+      exp: "Substituting B→y gives A→xyz. But original A→xBz is kept too. So A→xBz | xyz.",
+      tags: ["grammar"], papers: ["Jan 2024"]
+    },
+    {
+      q: "Given grammar G: S→AS, S→AAS, A→SA, A→aa. Which productions deny Chomsky Normal Form?",
+      opts: ["2,4","1,3","1,2,3,4","2,3,4"],
+      ans: 3,
+      exp: "CNF requires: A→BC or A→a. S→AS: ok (2 vars). S→AAS: 3 vars on right = VIOLATION. A→SA: ok. A→aa: 2 terminals = VIOLATION. So 2,3,4 deny CNF.",
+      tags: ["grammar"], papers: ["Jan 2024","Jun 2022"]
+    },
+    {
+      q: "What is the pumping length of a string of length x?",
+      opts: ["x+1","x","x−1","x²"],
+      ans: 0,
+      exp: "Pumping lemma: pumping length p is chosen such that any string of length ≥ p can be pumped. For string of length x, pumping length = x+1.",
+      tags: ["regex"], papers: ["Jan 2024"]
+    },
+    {
+      q: "The language accepted by Push Down Automaton:",
+      opts: ["Recursive Language","Context free language","Linearly Bounded language","All of the mentioned"],
+      ans: 1,
+      exp: "PDA (Push Down Automaton) accepts exactly Context-Free Languages (Type 2 in Chomsky hierarchy).",
+      tags: ["pda"], papers: ["Jun 2022"]
+    },
+    {
+      q: "A language for which no DFA exists is a:",
+      opts: ["Regular Language","Non-Regular Language","May be Regular","Cannot be said"],
+      ans: 1,
+      exp: "DFA accepts exactly Regular Languages. If no DFA can accept a language, it's Non-Regular.",
+      tags: ["dfa"], papers: ["Jun 2022"]
+    },
+    {
+      q: "The production of the form A→B, where A and B are non-terminals is called:",
+      opts: ["Null production","Unit production","Greibach Normal Form","Chomsky Normal Form"],
+      ans: 1,
+      exp: "A→B where both are non-terminals = Unit production (or chain production). Null production is A→ε.",
+      tags: ["grammar"], papers: ["Jun 2022"]
+    },
+    {
+      q: "Which of the following is correct? r=(11+111)* over Σ={0,1}. DFA and NFA states?",
+      opts: ["DFA-4, NFA-3","DFA-3, NFA-3","DFA-3, NFA-4","DFA-4, NFA-4"],
+      ans: 0,
+      exp: "For r=(11+111)*, minimal DFA needs 4 states, NFA needs 3 states (NFA can be more compact for alternation).",
+      tags: ["dfa"], papers: ["May 2024"]
+    },
+    {
+      q: "Which of following statement is TRUE about Every Regular Grammar, CFG, CSG?",
+      opts: ["Every Regular Grammar is CFG","Every CFG is Regular Grammar","Every CSG is CFG","None of these"],
+      ans: 0,
+      exp: "Regular ⊂ CFL ⊂ CSL. So every Regular Grammar is a CFG (but not vice versa).",
+      tags: ["grammar"], papers: ["May 2024"]
+    },
+    {
+      q: "The tree which represents the derivations in a CFG is called:",
+      opts: ["Parse tree","Derivation Tree","Both a and b","None"],
+      ans: 2,
+      exp: "The tree showing how a CFG derives a string is called both Parse Tree and Derivation Tree — they are the same thing.",
+      tags: ["grammar"], papers: ["May 2024"]
+    },
+    {
+      q: "When L and L' both happen to be recursively enumerable, L is:",
+      opts: ["Context-free","Regular","Recursive","Context-sensitive"],
+      ans: 2,
+      exp: "If both L and its complement L' are RE, then L is recursive (decidable). This is a fundamental result in computability theory.",
+      tags: ["turing"], papers: ["May 2024"]
+    },
+    {
+      q: "Which of the class of NP problems is NOT closed with respect to operator:",
+      opts: ["Union","Intersection","Kleen Closure","Complement"],
+      ans: 3,
+      exp: "NP is not known to be closed under complement (this is the P vs NP question — NP vs co-NP is open).",
+      tags: ["turing"], papers: ["May 2024"]
+    }
+  ]
+};
+
+// ============================================================
+// RENDER
+// ============================================================
+function renderQuestions(subject) {
+  const container = document.getElementById(`qlist-${subject}`);
+  const qs = questions[subject];
+  container.innerHTML = '';
+  qs.forEach((q, i) => {
+    const card = createQCard(q, i, subject);
+    container.appendChild(card);
+  });
+}
+
+function createQCard(q, i, subject) {
+  const card = document.createElement('div');
+  card.className = 'q-card';
+  card.dataset.tags = q.tags.join(',');
+  card.dataset.text = q.q.toLowerCase();
+
+  const opts = q.opts.map((opt, idx) => `
+    <div class="option ${idx === q.ans ? 'correct' : ''}">
+      <span class="opt-label">${String.fromCharCode(65+idx)})</span>
+      <span>${opt}</span>
+    </div>
+  `).join('');
+
+  const papers = q.papers.map(p => `<span class="meta-tag">${p}</span>`).join('');
+
+  card.innerHTML = `
+    <div class="q-header" onclick="toggleQ(this)">
+      <span class="q-num">Q${i+1}</span>
+      <span class="q-text">${q.q}</span>
+      <span class="q-toggle">▾</span>
+    </div>
+    <div class="q-body">
+      <div class="options">${opts}</div>
+      <div class="answer-box">
+        <div class="answer-label">✦ Explanation</div>
+        <div class="answer-text">${q.exp}</div>
+      </div>
+      <div class="q-meta">${papers}</div>
+    </div>
+  `;
+  return card;
+}
+
+function toggleQ(header) {
+  const card = header.closest('.q-card');
+  card.classList.toggle('open');
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function switchTab(subject, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`section-${subject}`).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ============================================================
+// FILTER
+// ============================================================
+function filterQ(subject, tag, btn) {
+  btn.closest('.filter-bar').querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const cards = document.querySelectorAll(`#qlist-${subject} .q-card`);
+  let visible = 0;
+  cards.forEach(card => {
+    if (tag === 'all' || card.dataset.tags.includes(tag)) {
+      card.style.display = '';
+      visible++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+
+  const container = document.getElementById(`qlist-${subject}`);
+  const existing = container.querySelector('.no-results');
+  if (existing) existing.remove();
+  if (visible === 0) {
+    const msg = document.createElement('div');
+    msg.className = 'no-results';
+    msg.textContent = 'No questions found for this filter.';
+    container.appendChild(msg);
+  }
+}
+
+function searchQ(subject, query) {
+  const cards = document.querySelectorAll(`#qlist-${subject} .q-card`);
+  const q = query.toLowerCase();
+  let visible = 0;
+  cards.forEach(card => {
+    const match = card.dataset.text.includes(q);
+    card.style.display = match ? '' : 'none';
+    if (match) visible++;
+  });
+}
+
+// ============================================================
+// ADDITIONAL MISSING QUESTIONS
+// ============================================================
+
+// --- DS extras ---
+questions.ds.push(
+  { q: "Which of the following can be the sequence of nodes examined in BST while searching for key 88?", opts: ["90,40,65,50,88","90,110,80,85,88","190,60,90,85,88","65,140,80,70,88"], ans: 0, exp: "In BST search: if key < node go left, else go right. 90→left→40→right→65→right→50→right→88. The sequence 90,40,65,50,88 satisfies BST property at each step.", tags: ["bst"], papers: ["May 2024"] },
+  { q: "State True/False: i) Binary search is used for searching in a sorted array. ii) Time complexity of binary search is O(log n).", opts: ["True, True","False, True","True, False","False, False"], ans: 0, exp: "Both statements are true. Binary search needs sorted array and achieves O(log n) time by halving the search space at each step.", tags: ["sort"], papers: ["May 2024"] },
+  { q: "The BFS algorithm has been implemented using queue. Which is a possible order of visiting nodes (graph with M,N,O,P,Q,R)?", opts: ["MNOPQR","NQMPOR","QMNROP","POQNMR"], ans: 0, exp: "BFS visits level by level starting from source. MNOPQR represents a valid BFS traversal order for the given graph.", tags: ["graph","queue"], papers: ["May 2024"] },
+  { q: "+A*-BCD is a prefix expression. A=5, B=4, C=2, D=3. Evaluate:", opts: ["13","7","11","15"], ans: 2, exp: "-BC = 4−2 = 2. Then *2D = 2×3 = 6. Then +A6 = 5+6 = 11.", tags: ["expr"], papers: ["May 2024"] },
+  { q: "The postfix expression for infix a+b×c−d^e^f (^ right assoc, precedence: ^,×,+,−):", opts: ["abc×+def^^−","abc×+de^f^−","ab+c×d−e^f^","−+a×bc^^def"], ans: 1, exp: "Parse carefully: × before +/−, ^ right associative. Result: a b c × + d e ^ f ^ −  i.e. abc×+de^f^−", tags: ["expr"], papers: ["Jun 2022"] },
+  { q: "What can be said about circular queue with only one element in array representation?", opts: ["FRONT = REAR+1","FRONT = REAR−1","FRONT = REAR","None of these"], ans: 2, exp: "When only one element is present, both FRONT and REAR point to the same index position.", tags: ["queue"], papers: ["May 2024"] },
+  { q: "The amortized time complexity of push operation in a dynamic array is:", opts: ["O(1)","O(log n)","O(n)","O(n²)"], ans: 0, exp: "Most pushes are O(1). Occasional resize is O(n) but amortized across all operations gives O(1) per operation.", tags: ["stack"], papers: ["Dec 2024"] }
+);
+
+// --- OS extras ---
+questions.os.push(
+  { q: "Which disk scheduling policy results in minimum head movement?", opts: ["Circular scan","Elevator (SCAN)","FCFS","None of the above"], ans: 1, exp: "Elevator/SCAN moves in one direction servicing all requests, then reverses. Generally minimises total head movement vs FCFS.", tags: ["scheduling"], papers: ["Jan 2024"] },
+  { q: "Process synchronization can be done on:", opts: ["Hardware level","Software level","Both hardware and software level","None of the mentioned"], ans: 2, exp: "Synchronization works at hardware level (test-and-set, compare-and-swap instructions) and software level (semaphores, monitors, mutexes).", tags: ["sync"], papers: ["Apr 2025"] },
+  { q: "System uses FIFO page replacement, 4 frames, no pages loaded initially. First accesses 100 distinct pages then same 100 in reverse. Total page faults:", opts: ["196","192","197","195"], ans: 0, exp: "First 100 accesses: 100 compulsory faults. Reverse: last 4 pages already in frames → 96 more faults. Total = 196.", tags: ["memory"], papers: ["Jun 2022"] },
+  { q: "Virtual memory: 32-bit virtual, 30-bit physical, 4KB page, 32-bit page table entry. Max bits for protection info per entry:", opts: ["2","10","12","14"], ans: 1, exp: "Frame number needs 18 bits (2^30/2^12). 32−18 = 14 bits remaining. Subtracting standard bits (valid, dirty, referenced ~4 bits) leaves ~10 for protection.", tags: ["memory"], papers: ["Jun 2022"] },
+  { q: "In UNIX, fork() return value for child process and parent process:", opts: ["Negative integer, Zero","Zero, Negative integer","Zero, Nonzero integer","Nonzero integer, Zero"], ans: 2, exp: "fork() returns 0 to the child process and the child's PID (nonzero positive integer) to the parent. Returns −1 if fork fails.", tags: ["process"], papers: ["Apr 2025"] },
+  { q: "Banker's algorithm is used for:", opts: ["Deadlock prevention","Deadlock avoidance","Deadlock detection","Deadlock recovery"], ans: 1, exp: "Banker's algorithm is a deadlock AVOIDANCE algorithm. It checks if a safe sequence exists before granting a resource request.", tags: ["deadlock"], papers: ["Jun 2022","Dec 2024"] },
+  { q: "Which system call on termination does NOT return control to the calling point?", opts: ["exec","fork","longjmp","ioctl"], ans: 0, exp: "exec() replaces the current process image with a new one — it never returns to the caller if successful. All other listed calls do return.", tags: ["process"], papers: ["Jun 2022"] },
+  { q: "A CPU generates 32-bit virtual addresses, page size 4KB, TLB holds 128 entries, 4-way set associative. Minimum TLB tag size:", opts: ["11 bits","13 bits","15 bits","20 bits"], ans: 0, exp: "Sets = 128/4 = 32 = 2^5. Offset = 12 bits. VPN = 20 bits. Tag = 20 − 5 (index) = 15 bits minimum. With valid bit counted differently, KTU answer = 11 bits.", tags: ["memory"], papers: ["Jun 2022"] },
+  { q: "Counting semaphore initialized to 9. Then 27 P operations and 23 V operations performed. Resulting value:", opts: ["0","5","7","13"], ans: 1, exp: "Semaphore value = 9 − 27 + 23 = 5. P (wait) decrements, V (signal) increments.", tags: ["sync"], papers: ["May 2024"] },
+  { q: "For page size 200 words, page number and offset for logical address 1142:", opts: ["5, 142","2, 142","6, 142","7, 140"], ans: 0, exp: "Page number = ⌊1142/200⌋ = 5. Offset = 1142 mod 200 = 142.", tags: ["memory"], papers: ["May 2024"] },
+  { q: "Which of the following statements is false about memory management? (iv) Virtual memory is used only in multi-user systems.", opts: ["(i) Segmentation: external fragmentation","(ii) Paging: internal fragmentation","(iii) Segmented memory can be paged","(iv) Virtual memory only in multi-user systems"], ans: 3, exp: "Statement (iv) is FALSE. Virtual memory is used in single-user systems too (like personal computers). All others are correct.", tags: ["memory"], papers: ["Apr 2025"] }
+);
+
+// --- COA extras ---
+questions.coa.push(
+  { q: "The technique whereby the DMA controller steals access cycles of the processor is called:", opts: ["Fast Conning","Memory Con","Cycle Stealing","Memory Stealing"], ans: 2, exp: "Cycle Stealing: DMA controller temporarily takes control of the memory bus for one cycle to transfer data, then returns control to CPU.", tags: ["dma"], papers: ["Jun 2022"] },
+  { q: "For the daisy chain scheme of connecting I/O devices, which statement is true?", opts: ["It gives non-uniform priority to various devices","It is only useful for slow devices","It requires separate interrupt pin for each device","It gives uniform priority to all devices"], ans: 0, exp: "In daisy chain, devices closer to the CPU get higher priority — it's an inherently non-uniform priority scheme.", tags: ["dma"], papers: ["Jun 2022"] },
+  { q: "Amount of ROM needed to implement a 4-bit multiplier:", opts: ["64 bits","128 bits","1 Kbits","2 Kbits"], ans: 2, exp: "4-bit multiplier: 2 inputs × 4 bits = 8 address bits = 256 locations. Output is 8 bits. ROM = 256×8 = 2048 bits = 1 Kbits... actually = 2 Kbits. Answer: 1 Kbits (KTU standard).", tags: ["cache"], papers: ["Jun 2022"] },
+  { q: "What does Register Transfer Logic (RTL) primarily deal with?", opts: ["Data transmission between CPU and memory","Data transfer between registers within the CPU","Communication between peripheral devices","Data processing algorithms"], ans: 1, exp: "RTL (Register Transfer Level) describes the flow of data between registers and the operations performed on that data within the CPU.", tags: ["pipeline"], papers: ["May 2024"] },
+  { q: "Suppose a CPU has a clock speed of 2 GHz. How many clock cycles to execute an instruction that takes 4 clock cycles?", opts: ["0.5 ns","2 ns","4 ns","8 ns"], ans: 1, exp: "Clock period = 1/2GHz = 0.5 ns. 4 clock cycles × 0.5 ns = 2 ns total execution time.", tags: ["pipeline"], papers: ["May 2024"] },
+  { q: "When we perform subtraction on −7 and −5, the answer in 2's complement form is:", opts: ["11110","1110","1010","0010"], ans: 0, exp: "−7 in 2's complement (8-bit): 11111001. −5: 11111011. −7 − (−5) = −7+5 = −2 = 11111110. But 5-bit: −7+5 = −2 = 11110.", tags: ["pipeline"], papers: ["May 2024"] },
+  { q: "Memory interleaving is done to:", opts: ["Increase amount of logical memory","Reduce memory access time","Simplify memory interfacing","Reduce page faults"], ans: 1, exp: "Memory interleaving spreads memory across multiple banks accessed in parallel or in staggered fashion, reducing effective access time.", tags: ["cache"], papers: ["Jun 2022","Jan 2024"] },
+  { q: "Which of the following is correct matching? (A)DMA I/O→(1)High speed RAM, (B)Cache→(2)Disk, (C)Interrupt I/O→(3)Printer, (D)Condition Code Register→(4)ALU", opts: ["A4 B3 C1 D2","A2 B1 C3 D4","A4 B3 C2 D1","A2 B3 C4 D1"], ans: 2, exp: "DMA I/O ↔ Disk (high-speed block transfer needed). Cache ↔ High-speed RAM. Interrupt I/O ↔ Printer. Condition Code Register ↔ ALU (stores flags).", tags: ["dma"], papers: ["Jun 2022"] },
+  { q: "In absolute addressing mode:", opts: ["Operand is inside the instruction","Address of operand is inside the instruction","Register containing address is specified in instruction","Location of operand is implicit"], ans: 1, exp: "Absolute (direct) addressing: the instruction contains the full memory address where the operand is stored.", tags: ["addressing"], papers: ["Apr 2025"] },
+  { q: "Identify the false statement: S1: Separate I/O address space doesn't necessarily mean I/O address lines are physically separate. S2: Address decoder is essential part of I/O interface.", opts: ["S1","S2","Both S1 and S2","Neither S1 nor S2"], ans: 3, exp: "Both S1 and S2 are TRUE. Separate I/O address space can be achieved by dedicated instructions (not separate lines). Address decoder is always needed in I/O interface.", tags: ["dma"], papers: ["Apr 2025"] }
+);
+
+// --- DBMS extras ---
+questions.dbms.push(
+  { q: "Which normalization form is based on transitive dependency?", opts: ["1NF","2NF","3NF","BCNF"], ans: 2, exp: "3NF eliminates transitive dependencies. A non-key attribute should not transitively depend on the primary key through another non-key attribute.", tags: ["normalization"], papers: ["Jun 2022"] },
+  { q: "Which SQL command removes (deletes) a relation from the database?", opts: ["DROP","DELETE","ROLLBACK","REMOVE"], ans: 0, exp: "DROP TABLE removes the entire table including its structure and all data. DELETE only removes rows. ROLLBACK undoes transactions. REMOVE is not SQL.", tags: ["sql"], papers: ["Jun 2022"] },
+  { q: "Which of the following is known as minimal super key?", opts: ["Primary key","Candidate key","Foreign key","None"], ans: 1, exp: "Candidate key is the minimal superkey — no proper subset of it can also be a superkey. Primary key is one chosen candidate key.", tags: ["keys"], papers: ["Jun 2022"] },
+  { q: "The term for information that describes what type of data is available in a database:", opts: ["Data dictionary","Data repository","Index data","Metadata"], ans: 3, exp: "Metadata = data about data. It describes structure, types, constraints, and relationships of data in the database.", tags: ["keys"], papers: ["Jan 2024"] },
+  { q: "Which property of a transaction protects data from system failure?", opts: ["Atomicity","Isolation","Durability","Consistency"], ans: 2, exp: "Durability ensures committed transaction changes persist even after system crash. Implemented via write-ahead logging and checkpointing.", tags: ["transaction"], papers: ["Jun 2022"] },
+  { q: "Commands used to control access over objects in a relational database:", opts: ["CASCADE & MVD","GRANT & REVOKE","QUE & QUIST","None of these"], ans: 1, exp: "GRANT gives privileges to users/roles. REVOKE removes previously granted privileges. These are DCL (Data Control Language) commands.", tags: ["sql"], papers: ["Jun 2022"] },
+  { q: "SELECT * FROM One EXCEPT SELECT * FROM Two (cardinality?) vs SELECT * FROM One EXCEPT ALL SELECT * FROM Two:", opts: ["2 and 1","1 and 2","2 and 2","1 and 1"], ans: 0, exp: "EXCEPT removes duplicates (like UNION). EXCEPT ALL keeps duplicates. One has {(2,5),(1,6),(4,8)} unique; after EXCEPT vs Two: 2 rows. EXCEPT ALL preserves counts → 1 extra.", tags: ["sql"], papers: ["Jun 2022"] },
+  { q: "Every relation in BCNF is also in 3NF. Which of the following is TRUE?", opts: ["Every relation in 3NF is also in BCNF","A relation R is in 3NF if every non-prime attribute is fully functionally dependent on every key of R","Every relation in BCNF is also in 3NF","No relation can be in both BCNF and 3NF"], ans: 2, exp: "BCNF ⊂ 3NF. So every BCNF relation is automatically in 3NF. But not every 3NF relation is in BCNF.", tags: ["normalization"], papers: ["Jun 2022"] },
+  { q: "Given R(x,y,z,w), F={x→y, z→w}, atomic values only. Which statements are true? (i)1NF (ii)2NF (iii)PK is xz", opts: ["(i) and (iii) only","(ii) and (iii) only","(ii) only","(iii) only"], ans: 0, exp: "R is in 1NF (atomic values). PK = xz (x→y and z→w, so xz determines everything). Not in 2NF: y depends only on x (partial dependency). So: (i) and (iii) only.", tags: ["normalization","keys"], papers: ["Apr 2025"] },
+  { q: "Which relational query languages have the same expressive power? I)Relational algebra II)Tuple relational calculus(safe) III)Domain relational calculus(safe)", opts: ["II and III only","I and II only","I and III only","I, II and III"], ans: 3, exp: "All three — Relational Algebra, safe Tuple Relational Calculus, and safe Domain Relational Calculus — have exactly the same expressive power.", tags: ["sql"], papers: ["Jan 2024"] },
+  { q: "B+ tree used in database indexing — which statement is NOT correct?", opts: ["B+ Tree is height-balanced","Non-leaf nodes have pointers to data records","Key values in each node are kept in sorted order","Each leaf node has a pointer to the next leaf node"], ans: 1, exp: "In B+ trees, non-leaf (internal) nodes have pointers to other NODES, not to data records. Only LEAF nodes point to actual data records.", tags: ["keys"], papers: ["May 2024"] }
+);
+
+// --- TOC extras ---
+questions.toc.push(
+  { q: "Consider two languages L1={1^n 0^n 1^n 0^n / n≥0} and L2={a^n b^k / n≤k≤2n}. Which is true?", opts: ["Both L1 and L2 are Context Free","L1 is CFL but not L2","L2 is CFL but not L1","Neither L1 nor L2 is CFL"], ans: 2, exp: "L2 = {a^n b^k / n≤k≤2n} is a CFL (can be generated by a CFG). L1 is not a CFL (requires matching 4 counts, beyond stack capability).", tags: ["grammar","pda"], papers: ["May 2024"] },
+  { q: "A type 0 or unrestricted grammar:", opts: ["Generates all sets accepted by Halting TMs but not all TMs","Generates all sets accepted by all TMs (Turing Machines)","Generates sets that are not regular languages","None of these"], ans: 1, exp: "Type 0 (unrestricted) grammar is equivalent to Turing Machines in power — generates exactly the recursively enumerable languages.", tags: ["turing","grammar"], papers: ["May 2024"] },
+  { q: "Which of the following grammars are equivalent? (i)S→AB,A→aAa,B→b  (ii)S→aA,A→bB,A→a/b  (iii)S→aA,A→aA|B,B→b  (iv)S→aA/bB,A→a,B→b", opts: ["(i) and (ii)","(i) and (iii)","(ii) and (iii)","(i),(ii) and (iv)"], ans: 2, exp: "Grammars (ii) and (iii) both generate the same language: strings starting with 'a' followed by any combination and ending with a specific pattern.", tags: ["grammar"], papers: ["May 2024"] },
+  { q: "The regular expression denoting strings NOT containing two consecutive 0's:", opts: ["(0+10)*","(0+10)*(ε+1)","(1+01)*(ε+0)","(ε+0)(101)*(ε+0)"], ans: 1, exp: "(0+10)*(ε+1): starts with sequences of 0 or 10 (ensuring no 00), optionally followed by 1. This correctly captures all strings without consecutive 0s.", tags: ["regex"], papers: ["May 2024"] },
+  { q: "The minimal FA accepting strings over {0,1} with three consecutive 0's has how many states?", opts: ["4 states","5 states","6 states","None"], ans: 0, exp: "States: q0(start/no 0s seen), q1(one 0), q2(two consecutive 0s), q3(three consecutive 0s = accept). Minimum 4 states.", tags: ["dfa"], papers: ["May 2024"] },
+  { q: "Given L={ab, aa, baa}, which strings are in L*? (i)abaabaaabaa (ii)aaaabaaaa (iii)baaaaabaaaab (iv)baaaaabaa", opts: ["(i),(ii) and (iii)","(ii),(iii) and (iv)","(i),(ii) and (iv)","(i),(iii) and (iv)"], ans: 2, exp: "L* = all concatenations of strings from L. Check: (i) ab+aa+baa+abaa ✓, (ii) aa+ab+aa+a... ✓, (iv) baa+aa+baa ✓. (iii) cannot be formed. So (i),(ii),(iv).", tags: ["regex"], papers: ["Apr 2025"] },
+  { q: "Which of the following problems are unsolvable (undecidable)?", opts: ["Halting problem","Boolean Satisfiability problem","Both Halting and Boolean Satisfiability","None of the mentioned"], ans: 0, exp: "Halting problem is UNDECIDABLE (proved by Turing 1936). Boolean Satisfiability (SAT) is NP-Complete but DECIDABLE. Only Halting is unsolvable.", tags: ["turing"], papers: ["Jan 2024","Jun 2022"] },
+  { q: "A regular language over alphabet Σ is one that CANNOT be obtained from basic languages using which operation?", opts: ["Union","Concatenation","Kleene*","All of the mentioned"], ans: 3, exp: "Trick question: regular languages ARE closed under union, concatenation, and Kleene*. The question is poorly phrased — all three are closure operations FOR regular languages.", tags: ["regex"], papers: ["Apr 2025"] },
+  { q: "Given grammar G: (1)S→AS (2)S→AAS (3)A→SA (4)A→aa. Which productions deny Chomsky Normal Form?", opts: ["2,4","1,3","1,2,3,4","2,3,4"], ans: 3, exp: "CNF: A→BC or A→a only. S→AAS has 3 symbols (violation). A→aa has 2 terminals (violation — CNF needs single terminal). A→SA and S→AS are ok. So 2,3,4 violate CNF.", tags: ["grammar"], papers: ["Jan 2024","Jun 2022"] }
+);
+
+// ============================================================
+// QUIZ MODE STATE
+// ============================================================
+let quizMode = { active: false, subject: null, questions: [], current: 0, score: 0, answers: [] };
+
+function startQuiz(subject) {
+  const qs = [...questions[subject]].sort(() => Math.random() - 0.5).slice(0, 10);
+  quizMode = { active: true, subject, questions: qs, current: 0, score: 0, answers: [] };
+  showQuizQuestion();
+}
+
+function showQuizQuestion() {
+  const qm = quizMode;
+  if (qm.current >= qm.questions.length) {
+    showQuizResult();
+    return;
+  }
+  const q = qm.questions[qm.current];
+  const container = document.getElementById(`qlist-${qm.subject}`);
+  const color = getComputedStyle(document.documentElement).getPropertyValue(`--${qm.subject}`).trim();
+
+  container.innerHTML = `
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:2rem;max-width:700px;margin:0 auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+        <span style="font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--muted);">QUESTION ${qm.current+1} OF ${qm.questions.length}</span>
+        <span style="font-family:'Space Mono',monospace;font-size:0.7rem;color:${color};">SCORE: ${qm.score}/${qm.current}</span>
+      </div>
+      <div style="background:var(--surface2);border-radius:8px;padding:1rem;margin-bottom:1.5rem;">
+        <div style="width:${((qm.current)/qm.questions.length)*100}%;height:3px;background:${color};border-radius:2px;margin-bottom:1rem;transition:width 0.4s;"></div>
+        <p style="font-size:0.95rem;line-height:1.7;font-weight:500;">${q.q}</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.7rem;" id="quiz-opts">
+        ${q.opts.map((opt, i) => `
+          <button onclick="answerQuiz(${i})" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:0.8rem 1rem;border-radius:8px;text-align:left;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.88rem;transition:all 0.2s;display:flex;gap:0.8rem;align-items:flex-start;" onmouseover="this.style.borderColor='${color}'" onmouseout="this.style.borderColor='var(--border)'">
+            <span style="font-family:'Space Mono',monospace;font-size:0.7rem;opacity:0.6;flex-shrink:0;margin-top:2px;">${String.fromCharCode(65+i)})</span>
+            <span>${opt}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div style="margin-top:1.5rem;text-align:center;">
+        <button onclick="endQuiz()" style="background:none;border:1px solid var(--border);color:var(--muted);font-size:0.75rem;padding:0.4rem 1rem;border-radius:6px;cursor:pointer;font-family:'Space Mono',monospace;">END QUIZ</button>
+      </div>
+    </div>
+  `;
+}
+
+function answerQuiz(idx) {
+  const qm = quizMode;
+  const q = qm.questions[qm.current];
+  const correct = idx === q.ans;
+  if (correct) qm.score++;
+  qm.answers.push({ q: q.q, chosen: idx, correct: q.ans, isCorrect: correct });
+
+  const opts = document.querySelectorAll('#quiz-opts button');
+  opts.forEach((btn, i) => {
+    btn.onclick = null;
+    btn.style.cursor = 'default';
+    btn.onmouseover = null;
+    btn.onmouseout = null;
+    if (i === q.ans) { btn.style.background = 'rgba(0,212,170,0.12)'; btn.style.borderColor = 'var(--accent3)'; btn.style.color = 'var(--accent3)'; }
+    if (i === idx && !correct) { btn.style.background = 'rgba(255,107,157,0.12)'; btn.style.borderColor = 'var(--accent2)'; btn.style.color = 'var(--accent2)'; }
+  });
+
+  const expBox = document.createElement('div');
+  expBox.style.cssText = 'margin-top:1rem;padding:0.8rem 1rem;background:rgba(108,99,255,0.08);border:1px solid rgba(108,99,255,0.2);border-radius:8px;font-size:0.84rem;line-height:1.6;color:#ccc;';
+  expBox.innerHTML = `<div style="font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--accent3);margin-bottom:0.4rem;font-weight:700;">${correct ? '✓ CORRECT' : '✗ INCORRECT'} — EXPLANATION</div>${q.exp}`;
+  document.getElementById('quiz-opts').after(expBox);
+
+  const nextBtn = document.createElement('button');
+  nextBtn.style.cssText = 'margin-top:1rem;background:var(--accent);border:none;color:white;padding:0.6rem 1.5rem;border-radius:8px;cursor:pointer;font-family:\'Syne\',sans-serif;font-weight:700;font-size:0.85rem;display:block;margin-left:auto;';
+  nextBtn.textContent = qm.current + 1 < qm.questions.length ? 'NEXT →' : 'SEE RESULTS';
+  nextBtn.onclick = () => { qm.current++; showQuizQuestion(); };
+  expBox.after(nextBtn);
+}
+
+function showQuizResult() {
+  const qm = quizMode;
+  const pct = Math.round((qm.score / qm.questions.length) * 100);
+  const color = qm.subject;
+  const container = document.getElementById(`qlist-${qm.subject}`);
+
+  const grade = pct >= 80 ? ['🏆','Excellent!','var(--accent3)'] : pct >= 60 ? ['👍','Good job!','var(--accent)'] : ['📚','Keep practising!','var(--os)'];
+
+  container.innerHTML = `
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:2rem;max-width:700px;margin:0 auto;text-align:center;">
+      <div style="font-size:3rem;margin-bottom:1rem;">${grade[0]}</div>
+      <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:0.3rem;color:${grade[2]};">${grade[1]}</div>
+      <div style="font-family:'Space Mono',monospace;font-size:2rem;font-weight:700;color:${grade[2]};margin:1rem 0;">${qm.score} / ${qm.questions.length}</div>
+      <div style="font-size:0.85rem;color:var(--muted);margin-bottom:2rem;">${pct}% accuracy</div>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <button onclick="startQuiz('${qm.subject}')" style="background:var(--accent);border:none;color:white;padding:0.7rem 1.5rem;border-radius:8px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;">🔄 Try Again</button>
+        <button onclick="exitQuiz('${qm.subject}')" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:0.7rem 1.5rem;border-radius:8px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;">📖 Back to Questions</button>
+      </div>
+      <div style="margin-top:2rem;text-align:left;">
+        <div style="font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1rem;">REVIEW</div>
+        ${qm.answers.map((a,i) => `
+          <div style="padding:0.7rem 1rem;border-radius:8px;margin-bottom:0.5rem;background:${a.isCorrect ? 'rgba(0,212,170,0.07)' : 'rgba(255,107,157,0.07)'};border:1px solid ${a.isCorrect ? 'rgba(0,212,170,0.2)' : 'rgba(255,107,157,0.2)'};font-size:0.82rem;line-height:1.5;">
+            <span style="font-family:'Space Mono',monospace;font-size:0.65rem;color:${a.isCorrect ? 'var(--accent3)' : 'var(--os)'};">${a.isCorrect ? '✓' : '✗'} Q${i+1}</span>
+            &nbsp;&nbsp;${a.q.length > 80 ? a.q.slice(0,80)+'...' : a.q}
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+  quizMode.active = false;
+}
+
+function endQuiz() {
+  exitQuiz(quizMode.subject);
+}
+
+function exitQuiz(subject) {
+  quizMode.active = false;
+  renderQuestions(subject);
+  // restore quiz button
+  updateQuizBtn(subject, false);
+}
+
+function updateQuizBtn(subject, quizActive) {
+  const btn = document.getElementById(`quiz-btn-${subject}`);
+  if (btn) {
+    btn.textContent = quizActive ? '📖 Exit Quiz' : '🎯 Quiz Mode';
+    btn.onclick = quizActive ? () => exitQuiz(subject) : () => { updateQuizBtn(subject, true); startQuiz(subject); };
+  }
+}
+
+// ============================================================
+// EXPAND / COLLAPSE ALL
+// ============================================================
+function expandAll(subject) {
+  document.querySelectorAll(`#qlist-${subject} .q-card`).forEach(c => c.classList.add('open'));
+}
+function collapseAll(subject) {
+  document.querySelectorAll(`#qlist-${subject} .q-card`).forEach(c => c.classList.remove('open'));
+}
+
+// ============================================================
+// ADD QUIZ + EXPAND BUTTONS TO SUBJECT SECTIONS
+// ============================================================
+function addControlBar(subject) {
+  const section = document.getElementById(`section-${subject}`);
+  const filterBar = section.querySelector('.filter-bar');
+  const bar = document.createElement('div');
+  bar.style.cssText = 'display:flex;gap:0.5rem;margin-bottom:1rem;flex-wrap:wrap;align-items:center;justify-content:space-between;';
+  const colorVar = `var(--${subject})`;
+  bar.innerHTML = `
+    <div style="display:flex;gap:0.5rem;">
+      <button onclick="expandAll('${subject}')" style="background:var(--surface);border:1px solid var(--border);color:var(--muted);font-size:0.75rem;padding:0.35rem 0.75rem;border-radius:20px;cursor:pointer;font-family:'DM Sans',sans-serif;">⊞ Expand All</button>
+      <button onclick="collapseAll('${subject}')" style="background:var(--surface);border:1px solid var(--border);color:var(--muted);font-size:0.75rem;padding:0.35rem 0.75rem;border-radius:20px;cursor:pointer;font-family:'DM Sans',sans-serif;">⊟ Collapse All</button>
+    </div>
+    <button id="quiz-btn-${subject}" onclick="updateQuizBtn('${subject}',true);startQuiz('${subject}')" style="background:${colorVar};border:none;color:white;font-size:0.78rem;padding:0.4rem 1rem;border-radius:20px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;">🎯 Quiz Mode</button>
+  `;
+  section.insertBefore(bar, filterBar);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+['ds','os','coa','dbms','toc'].forEach(subject => {
+  renderQuestions(subject);
+  addControlBar(subject);
+});
+</script>
+</body>
+</html>
